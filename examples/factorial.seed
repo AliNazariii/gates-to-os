@@ -1,9 +1,9 @@
-fn factorial(n) {
-  if (n <= 1) { return 1; }
-  return n * factorial(n - 1);
+تابع فاکتوریل(n) {
+  اگر (n <= ۱) { برگردان ۱; }
+  برگردان n * فاکتوریل(n - ۱);
 }
-fn main() {
-  print(factorial(5));
-  putc(10);
-  return 0;
+تابع اصلی() {
+  چاپ(فاکتوریل(۵));
+  نویسه(۱۰);
+  برگردان ۰;
 }

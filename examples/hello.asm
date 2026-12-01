@@ -1,4 +1,4 @@
-; Write the sum to RAM, then send its low byte to the terminal.
+; جمع را در حافظه بنویسید، سپس نویسهٔ متناظر را به پایانه بفرستید.
 LDI R0, 60
 LDI R1, 5
 ADD R0, R1

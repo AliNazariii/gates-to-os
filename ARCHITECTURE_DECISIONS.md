@@ -1,7 +1,12 @@
-# Architecture decisions
+# تصمیم‌های معماری
 
-1. A two-operand, eight-register machine keeps arithmetic visible and permits a normal recursive calling convention. A single accumulator would require more temporary stores. A fixed second word for immediates, displacements and addresses avoids relocation arithmetic for beginners.
-2. Five non-overlapping edges give fetch, decode, execute, memory and write-back distinct observations. Fast operation changes only the ALU evaluation and scheduling budget. A shared control unit avoids divergent device and breakpoint behavior.
-3. Structural combinational circuits use validated hierarchical netlists. Sequential elements use simultaneous next-state updates. Large memories use typed arrays to make routine application execution practical.
-4. Direct compilation preserves a mapping from language statements to machine addresses. A bytecode VM would add a second instruction set to explain before the first program prints.
-5. Native browser ES modules keep the simulator inspectable with ordinary developer tools. Only browser testing needs an external package. Pages serves static assets under any project prefix.
+| مسئله | تصمیم | پیامد |
+| --- | --- | --- |
+| نشان دادن عملوندهای یک عبارت | ماشین ۱۶ بیتی با هشت ثبات و دستورهای حسابی دو‌عملوندی. مقدار فوری، جابه‌جایی و مقصد پرش در کلمهٔ دوم می‌آیند. | دو ورودی ALU در یک دستور مشخص‌اند. بازگشت بازگشتی تابع را می‌توان با پشته نوشت. هنگام تعیین نشانی برچسب‌ها باید کلمهٔ دوم را نیز شمرد. |
+| توقف روی یک انتقال واقعی | هر دستور پنج لبهٔ جداگانه برای واکشی، رمزگشایی، اجرا، حافظه و ثبت نتیجه دارد. حالت سریع و حالت گیتی از یک واحد کنترل استفاده می‌کنند. | روی لبهٔ خواندن حافظه می‌توان مقدار گذرگاه را پیش از تغییر ثبات مقصد دید. هر دو حالت، اثر جانبی دستگاه‌ها را در یک مرحله اعمال می‌کنند. |
+| پیوند گیت با محاسبهٔ واقعی | مدارهای ترکیبی از شبکهٔ سیم‌ها و زیرمدارهای اعتبارسنجی‌شده ساخته می‌شوند. تغییر حالت عناصر ترتیبی در لبهٔ ساعت رخ می‌دهد. حافظه‌های بزرگ با آرایهٔ کلمه‌ها مدل می‌شوند. | وارد شدن به یک جمع‌کننده، همان اجزای محاسبه‌کنندهٔ نتیجه را نشان می‌دهد. اجرای برنامه به ساخت صدها هزار نمونهٔ گیت برای RAM نیاز ندارد. |
+| دنبال کردن سطر منبع | کامپایلر مستقیماً اسمبلی تولید می‌کند و نگاشت سطر منبع را تا نشانی ماشین نگه می‌دارد. | فهرست اسمبلی قابل ویرایش و اجرای مستقل است. نقش ماشین مجازی و طراحی بایت‌کد را می‌توان در درس جداگانه بررسی کرد. |
+| مرز مرورگر و مهمان | ورودی و خروجی با ثبات‌های نگاشت‌شده در حافظه انجام می‌شود. هر کلمهٔ متنی یک واحد کد UTF-16 دارد. | دستورهای مهمان، ارسال متن فارسی و خواندن ورودی را انجام می‌دهند. نوع و تعداد دسترسی‌ها را می‌توان در ردیاب دید. |
+| توزیع در مرورگر | ماژول‌های استاندارد ES به شکل فایل ایستا روی GitHub Pages منتشر می‌شوند. Playwright وابستگی توسعه برای آزمون مرورگر است. | کاربر با یک پیوند وارد کارگاه می‌شود و کد هر لایه را با ابزارهای معمول مرورگر می‌تواند باز کند. |
+
+[پژوهش و مقایسه با معماری‌های دیگر](docs/RESEARCH.md)، [مشخصات ماشین](docs/ARCHITECTURE.md)

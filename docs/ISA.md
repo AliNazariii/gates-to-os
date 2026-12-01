@@ -1,23 +1,49 @@
-# Relay-16 instruction set
+# مجموعه‌دستورهای Relay-16
 
-All addresses and offsets count **words**. The first word has opcode in bits 15–10, register A in 9–7, register B in 6–4, and zero in 3–0. Unused fields must be zero. Some instructions have one extension word. Register identifiers encode R0–R7 as 0–7. Words wrap modulo 65,536. Signed operations interpret bit 15 as the two's-complement sign. An address or constant extension carries all 16 bits.
+واحد شمارش نشانی، جابه‌جایی و طول برنامه **کلمهٔ ۱۶ بیتی** است. ثبات‌های `R0` تا `R7` با عددهای ۰ تا ۷ کد می‌شوند. حساب کلمه‌ها و نشانی‌ها به پیمانهٔ ۶۵٬۵۳۶ انجام می‌شود. در تفسیر علامت‌دار، بیت ۱۵ علامت است و نمایش اعداد منفی مکمل دو است.
 
-| Opcode (decimal) | Assembly | Effect |
-|---|---|---|
-|0, 1|NOP, HALT|Retire, optionally halt|
-|2|LDI A, imm|Load extension|
-|3|MOV A, B|Copy B|
-|4, 5|LD A, [B + k] / ST A, [B + k]|Read/write word at B plus signed extension modulo 65536. Omitted offset encodes zero.|
-|6, 7|ADD A, B / SUB A, B|A becomes A ± B|
-|8, 9, 10|AND / OR / XOR A, B|Bitwise result to A|
-|11|NOT A|Complement A|
-|12, 13|SHL / SHR A|Logical single-bit shift|
-|14|CMP A, B|Set subtraction flags; preserve registers|
-|15–20|JMP / JZ / JNZ / JLT / JGE / JC addr|Absolute extension target, unconditional or test Z, !Z, N xor V, !(N xor V), C|
-|21, 22|PUSH A / POP A|Predecrement SP on push; pop old [SP], increment SP, then write A|
-|23, 24|CALL addr / RET|Push next PC and jump / pop PC|
-|25, 26|JN / JV addr|Jump if N / V|
+```text
+15            10 9     7 6     4 3       0
++---------------+-------+-------+---------+
+|    opcode     |   A   |   B   |  0000   |
++---------------+-------+-------+---------+
+```
 
-ADD, SUB, CMP, AND, OR, XOR, NOT, SHL and SHR update flags. Z means zero and N is the result's high bit. C holds carry on addition, no borrow on subtraction, or the shifted-out bit. V detects signed overflow on addition and subtraction. Other ALU operations clear V, and bitwise operations clear C. All remaining instructions preserve flags. PC and SP arithmetic wraps. Every instruction uses the five edges described in [Architecture](ARCHITECTURE.md).
+تمام میدان‌های استفاده‌نشده باید صفر باشند. دستورهای دارای عدد فوری، مقصد پرش یا عملوند حافظه، یک کلمهٔ دوم هم دارند. مثلاً `LDI R3, 0x8123` به دو کلمهٔ `0x0980 0x8123` تبدیل می‌شود. اولین کلمهٔ `ADD R3, R2` برابر `0x19A0` است و کلمهٔ دیگری ندارد.
 
-Labels are case-sensitive and may prefix an instruction or data. Mnemonics and registers ignore case. Comments begin with a semicolon. Decimal, 0x hexadecimal and 0b binary words, signed decimal constants, and labels are accepted. Use .word for one or more comma-separated words. The assembler rejects invalid operands, overflow, ambiguous labels and images overlapping the framebuffer.
+| کد ده‌دهی | دستور | طول | اثر |
+| --- | --- | --- | --- |
+| ۰، ۱ | `NOP`، `HALT` | ۱ | اولی تنها چرخهٔ دستور را کامل می‌کند. دومی در لبهٔ ثبت نتیجه ماشین را متوقف می‌کند. |
+| ۲ | `LDI A, imm` | ۲ | مقدار کلمهٔ دوم را در A می‌گذارد. |
+| ۳ | `MOV A, B` | ۱ | B را در A کپی می‌کند. |
+| ۴، ۵ | `LD A, [B + k]`، `ST A, [B + k]` | ۲ | یک کلمه در نشانی B به‌علاوهٔ جابه‌جایی علامت‌دار k می‌خواند یا می‌نویسد. در `[B]` جابه‌جایی صفر است. |
+| ۶، ۷ | `ADD A, B`، `SUB A, B` | ۱ | جمع A و B یا تفریق B از A را در A می‌نویسد. |
+| ۸، ۹، ۱۰ | `AND A, B`، `OR A, B`، `XOR A, B` | ۱ | حاصل عمل بیت‌به‌بیت را در A قرار می‌دهد. |
+| ۱۱ | `NOT A` | ۱ | همهٔ بیت‌های A را وارونه می‌کند. |
+| ۱۲، ۱۳ | `SHL A`، `SHR A` | ۱ | جابه‌جایی منطقی به چپ یا راست به اندازهٔ یک بیت. بیت تازه صفر است. |
+| ۱۴ | `CMP A, B` | ۱ | پرچم‌ها را مانند تفریق B از A تنظیم می‌کند. مقدار ثبات‌ها حفظ می‌شود. |
+| ۱۵، ۱۶، ۱۷ | `JMP addr`، `JZ addr`، `JNZ addr` | ۲ | به‌ترتیب پرش بدون شرط، پرش برای `Z=1` و پرش برای `Z=0`. مقصد نشانی مطلق کلمه است. |
+| ۱۸، ۱۹، ۲۰ | `JLT addr`، `JGE addr`، `JC addr` | ۲ | به‌ترتیب شرط `N ≠ V`، شرط `N = V` و شرط `C=1`. پس از `CMP` دو شرط اول مقایسهٔ علامت‌دارند. |
+| ۲۱، ۲۲ | `PUSH A`، `POP A` | ۱ | اولی SP را کم می‌کند و مقدار قبلی A را در خانهٔ جدید می‌گذارد. دومی خانهٔ SP قبلی را می‌خواند، SP را زیاد می‌کند و سپس نتیجه را در A می‌نویسد. |
+| ۲۳، ۲۴ | `CALL addr`، `RET` | ۲، ۱ | فراخوانی، نشانی دستور بعدی را روی پشته می‌گذارد و به مقصد می‌رود. بازگشت، نشانی را از پشته برمی‌دارد و در PC می‌گذارد. |
+| ۲۵، ۲۶ | `JN addr`، `JV addr` | ۲ | به‌ترتیب در صورت `N=1` یا `V=1` پرش می‌کند. |
+
+`ADD`، `SUB`، `CMP`، `AND`، `OR`، `XOR`، `NOT`، `SHL` و `SHR` پرچم‌ها را تغییر می‌دهند. `Z` صفر بودن نتیجه و `N` بیت بالایی آن را نشان می‌دهد. `C` در جمع بیت نقلی، در تفریق یا مقایسه **عدم نیاز به قرض** و در جابه‌جایی بیت خارج‌شده است. `V` سرریز علامت‌دار جمع و تفریق را نشان می‌دهد. عملیات منطقی و جابه‌جایی، `V` را صفر می‌کنند. عملیات منطقی `C` را نیز صفر می‌کنند. سایر دستورها پرچم‌ها را حفظ می‌کنند. برای نمونه `0x7FFF + 1` نتیجهٔ `0x8000` و پرچم‌های `N=1,V=1,C=0,Z=0` را می‌دهد.
+
+## نوشتن اسمبلی
+
+برچسب با حرف انگلیسی یا زیرخط آغاز می‌شود، می‌تواند رقم هم داشته باشد و با `:` تمام می‌شود. برچسب‌ها به بزرگی حروف حساس‌اند. این حساسیت در نام ثبات و دستور وجود ندارد. توضیح از `;` تا انتهای خط ادامه دارد. `.word` یک یا چند کلمهٔ جداشده با ویرگول را در تصویر برنامه درج می‌کند.
+
+عملوند کلمه می‌تواند برچسب، عدد ده‌دهی، هگزادسیمال با `0x` یا دودویی با `0b` باشد. مقدار منفی با عدد ده‌دهی نوشته می‌شود. بازهٔ ورودی از ‎−۳۲٬۷۶۸ تا ۶۵٬۵۳۵ است. در عملوند حافظه، جابه‌جایی از ‎−۳۲٬۷۶۸ تا ۳۲٬۷۶۷ است و مقدار مطلق آن را می‌توان ده‌دهی یا هگزادسیمال نوشت. اسمبلر در گذر اول نشانی برچسب‌ها را با احتساب کلمه‌های دوم محاسبه می‌کند و در گذر دوم کد را می‌سازد. آخرین کلمهٔ قابل بارگذاری تصویر برنامه در نشانی `0xEFFF` است.
+
+```asm
+    JMP start
+data: .word 0b1000001
+start: LDI R1, data
+    LD R0, [R1]
+    LDI R2, 0xFF00
+    ST R0, [R2]
+    HALT
+```
+
+این برنامه از روی داده می‌پرد، عدد ۶۵ را می‌خواند و با نوشتن در ترمینال حرف A را چاپ می‌کند. [تعریف کدها و دی‌اسمبلر](../src/machine/isa.js)، [اسمبلر](../src/machine/assembler.js)، [زمان‌بندی و پشته](ARCHITECTURE.md)

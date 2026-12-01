@@ -1,16 +1,35 @@
-# Engineering checkpoints
+# پیشرفت پروژه
 
-- [x] Architecture, timing, instruction encoding and calling convention specified.
-- [x] Verify NAND-to-terminal vertical slice.
-- [x] Verify compiler, monitor and applications.
-- [x] Integrate circuit, architecture, toolchain and curriculum workspaces.
-- [ ] Run browser workflows, collect screenshots and profile representative execution.
-- [ ] Review six perspectives, fix findings, release and verify Pages.
+## ایستگاه‌های قابل بازتولید
 
-## Prioritized backlog
+| نقطهٔ ثبت | نتیجه |
+| --- | --- |
+| `f4473f8` | قرارداد ۱۶ بیتی، قالب دستورها، زمان‌بندی و مقایسهٔ گزینه‌های معماری |
+| `06aeec0` | مسیر NAND تا پردازنده و پایانه. جمع ۶۰ و ۵ در هر دو حالت حرف A را چاپ کرد. |
+| `4becc80` | کامپایلر، قاب پشته، برنامه‌های اجرایی و شِل مهمان. ۲۶ آزمون این نقطه را تأیید کردند. |
+| `eddebd1` | اتصال هفت فضای کار. ۹۰ آزمون موتور و هفت گردش مرورگر روی خروجی ساخت گذشتند. |
+| نسخهٔ فارسی | رابط راست‌به‌چپ، شِل یونیکد، دستور زبان فارسی، تمرین‌های قابل اجرا، خروجی‌های دریافت‌پذیر و بازرسی شِل از واکشی اول. ALU مرجع با رمزگشایی عمل و پرچم‌ها از همان ۱٬۶۷۹ گیت محاسبه می‌شود. بازی زندگی از طریق حافظهٔ تصویری اجرا می‌شود. |
 
-First verify gate arithmetic and the architectural contract, then compile a recursive program and boot the monitor. Source-to-signal mapping, an inspectable circuit library and browser-based verification follow. Optional storage and scheduling come after the complete educational path.
+## بازبینی‌های انجام‌شده
 
-The vertical slice passes in native and structural ALU modes. The next checkpoint passed 26 engine tests, including recursion, all application outputs, keyboard input and framebuffer pixels. The remaining release blockers are workspace integration, independent ISA coverage, browser QA and deployment.
+| دیدگاه | مسئله و اصلاح |
+| --- | --- |
+| معماری نرم‌افزار | برای بازرسی شِل، نمای معماری به همان نمونهٔ CPU مهمان وصل شد. بازگشت به پایانه از همان PC ادامه می‌دهد. |
+| معماری رایانه | پرچم‌های قبلاً ثبت‌شده و پرچم‌های محاسبه‌شدهٔ لبهٔ اجرا از هم قابل تشخیص شدند. در نمایش مدار، بیت انتخاب‌شدهٔ هر سیم و مسیرهای عبوری از کنار قطعات اصلاح شدند. |
+| بازبینی کد | دستورِ تغییرکرده در RAM می‌توانست نام دستور اولیه را از فهرست نشان دهد. اکنون کلمهٔ واکشی‌شده بررسی می‌شود و دستور تغییریافته با مقدار واقعی IR نمایش داده می‌شود. |
+| تضمین کیفیت | آزمون دریافت اسمبلی نشان داد که نوع فایل با بازترسیم صفحه به منبع برمی‌گشت. انتخاب در وضعیت ویرایشگر حفظ شد. توقف پیش از نشانی صفر و خروجی واقعی پس از ادامه نیز آزمون دارند. |
+| طراحی محصول | اسکرین‌شات‌ها یک ردیف کد راه‌اندازی را در فیلتر خط منبع نشان دادند. نگاشت تصحیح شد. قلم فارسی محلی، ترتیب راست‌به‌چپ، جهت کد، برچسب‌های نمودار و پیمایش با صفحه‌کلید بازبینی شدند. |
+| کاربر تازه‌وارد | ردیاب روی جمع واقعی ۵ و ۸ باز می‌شود. راهنمای بالای صفحه عمل بعدی را توضیح می‌دهد و خود خط برنامه، ویرایشگر آن را باز می‌کند. مسیر دوم، ردیابی از اولین دستور راه‌اندازی است. |
+| کارایی | ارزیابی بازگشتی هر گیت هزینهٔ زیادی داشت. شبکهٔ ثابت یک‌بار به جفت ورودی‌های NAND تبدیل شد؛ تطابق با ساختار اولیه در آزمون‌های مؤلفه و پردازنده بررسی می‌شود. |
 
-The working UI checkpoint passed 90 engine tests and seven Playwright workflows on the built project-prefix site. Screenshots exposed a stray runtime row in a source filter and overlapping wire routes. Next: correct those, distinguish committed and pending flags, make guest boot debuggable, and measure performance.
+[گزارش کارایی](docs/PERFORMANCE.md) · [پوشش آزمون‌ها](docs/COVERAGE.md) · [تصاویر واقعی مرورگر](docs/screenshots/)
+
+## انتشار و اولویت‌های بعدی
+
+گردش‌کار انتشار ابتدا آزمون‌های موتور و مرورگر را روی Linux اجرا می‌کند، سایت را می‌سازد و سپس آن را به GitHub Pages می‌فرستد. محیط تازهٔ مخزن ابتدا فقط شاخهٔ `master` را می‌پذیرفت. شاخهٔ واقعی پروژه، `main`، به فهرست شاخه‌های مجاز همان محیط اضافه شد. [آخرین وضعیت آزمون و انتشار](https://github.com/AliNazariii/gates-to-os/actions/workflows/pages.yml)
+
+۱. اجرای مجموعهٔ سرتاسری در Firefox و WebKit، به‌ویژه برای ویرایشگر دوجهته و کنترل‌های درون SVG.
+۲. افزودن نمایش مقایسه‌ای دو لبهٔ انتخابی و خروجی گرفتن از تاریخچه برای تمرین‌های کلاس.
+۳. در صورت گسترش درس سیستم‌عامل، طراحی قالب برنامهٔ قابل بارگذاری و آزمون بارگذاری از یک دستگاه ذخیره‌سازی مجازی.
+
+مرزهای فعلی سخت‌افزار، زبان و شِل در [محدودیت‌های شناخته‌شده](KNOWN_LIMITATIONS.md) ثبت شده‌اند.

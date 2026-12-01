@@ -1,67 +1,79 @@
-// The monitor owns its input buffer at 0xD000. Commands are ASCII lines.
-fn idle() { return 0; }
-fn readkey() {
-  while (ready() == 0) { idle(); }
-  return getc();
+// بافر ورودی شِل از نشانی 0xD000 شروع می‌شود.
+تابع idle() { برگردان ۰; }
+تابع کلید() {
+  تا (آماده() == ۰) { idle(); }
+  برگردان بخوان();
 }
-fn matches(at, text) {
-  while (peek(text) != 0) {
-    if (peek(at) != peek(text)) { return 0; }
-    at = at + 1;
-    text = text + 1;
+تابع برابر(نشانی, متن) {
+  تا (بردار(متن) != ۰) {
+    اگر (بردار(نشانی) != بردار(متن)) { برگردان ۰; }
+    نشانی = نشانی + ۱; متن = متن + ۱;
   }
-  return peek(at) == 0 || peek(at) == ' ';
+  برگردان بردار(نشانی) == ۰ || بردار(نشانی) == ' ';
 }
-fn decimal(at) {
-  let n = 0;
-  while (peek(at) >= '0' && peek(at) <= '9') {
-    n = n * 10 + peek(at) - '0'; at = at + 1;
-  }
-  return n;
+تابع آرگومان(نشانی) {
+  تا (بردار(نشانی) && بردار(نشانی) != ' ') { نشانی = نشانی + ۱; }
+  تا (بردار(نشانی) == ' ') { نشانی = نشانی + ۱; }
+  برگردان نشانی;
 }
-fn dispatch(p) {
-  if (matches(p, "help")) { puts("help echo clear info list run mem\n"); return 0; }
-  if (matches(p, "info")) { puts("Relay-16 / 64K words / Monitor 1.0\n"); return 0; }
-  if (matches(p, "list")) { puts("hello fib factorial primes gcd sort ascii screen calc guess\n"); return 0; }
-  if (matches(p, "clear")) { clear(); return 0; }
-  if (matches(p, "echo")) {
-    if (peek(p + 4) == ' ') { puts(p + 5); }
-    putc(10); return 0;
-  }
-  if (matches(p, "mem")) {
-    if (peek(p + 3) == ' ') { print(peek(decimal(p + 4))); putc(10); }
-    else { puts("mem <decimal address>\n"); }
-    return 0;
-  }
-  if (matches(p, "run") && peek(p + 3) == ' ') {
-    p = p + 4;
-    if (matches(p, "hello")) { return app_hello(); }
-    if (matches(p, "fib")) { return app_fib(); }
-    if (matches(p, "factorial")) { return app_factorial(); }
-    if (matches(p, "primes")) { return app_primes(); }
-    if (matches(p, "gcd")) { return app_gcd(); }
-    if (matches(p, "sort")) { return app_sort(); }
-    if (matches(p, "ascii")) { return app_ascii(); }
-    if (matches(p, "screen")) { return app_screen(); }
-    if (matches(p, "calc")) { return app_calc(); }
-    if (matches(p, "guess")) { return app_guess(); }
-    puts("Unknown application. Type list.\n"); return 0;
-  }
-  if (peek(p)) { puts("Unknown command. Type help.\n"); }
-  return 0;
+تابع رقم(c) {
+  اگر (c >= '۰' && c <= '۹') { برگردان c - '۰'; }
+  اگر (c >= '٠' && c <= '٩') { برگردان c - '٠'; }
+  اگر (c >= '0' && c <= '9') { برگردان c - '0'; }
+  برگردان -۱;
 }
-fn main() {
-  puts("Relay monitor 1.0\nType help for commands.\n");
-  while (1) {
-    puts("> ");
-    let p = 0xd000;
-    let length = 0;
-    let c = readkey();
-    while (c != 10) {
-      if (length < 63) { poke(p + length, c); length = length + 1; putc(c); }
-      c = readkey();
+تابع عدد(p) {
+  بگذار n = ۰;
+  تا (رقم(بردار(p)) >= ۰) { n = n * ۱۰ + رقم(بردار(p)); p = p + ۱; }
+  برگردان n;
+}
+تابع فرمان(p) {
+  بگذار arg = آرگومان(p);
+  اگر (برابر(p, "راهنما") || برابر(p, "help")) {
+    بنویس("راهنما  پژواک  پاک  اطلاعات  فهرست  اجرا  حافظه\n"); برگردان ۰;
+  }
+  اگر (برابر(p, "اطلاعات") || برابر(p, "info")) {
+    بنویس("رله‌ـ۱۶ / ۶۵۵۳۶ کلمه حافظه / شِل نسخهٔ ۱\n"); برگردان ۰;
+  }
+  اگر (برابر(p, "فهرست") || برابر(p, "list")) {
+    بنویس("سلام، فیبوناچی، فاکتوریل، اول، ب‌م‌م، مرتب‌سازی، پله، نمایشگر، حساب، حدس، زندگی\n"); برگردان ۰;
+  }
+  اگر (برابر(p, "پاک") || برابر(p, "clear")) { پاک(); برگردان ۰; }
+  اگر (برابر(p, "پژواک") || برابر(p, "echo")) { بنویس(arg); نویسه(۱۰); برگردان ۰; }
+  اگر (برابر(p, "حافظه") || برابر(p, "mem")) {
+    اگر (رقم(بردار(arg)) >= ۰) { چاپ(بردار(عدد(arg))); نویسه(۱۰); }
+    وگرنه { بنویس("پس از «حافظه» یک نشانی ده‌دهی بنویسید.\n"); }
+    برگردان ۰;
+  }
+  اگر (برابر(p, "اجرا") || برابر(p, "run")) {
+    اگر (برابر(arg, "سلام") || برابر(arg, "hello")) { برگردان app_hello(); }
+    اگر (برابر(arg, "فیبوناچی") || برابر(arg, "fib")) { برگردان app_fib(); }
+    اگر (برابر(arg, "فاکتوریل") || برابر(arg, "factorial")) { برگردان app_factorial(); }
+    اگر (برابر(arg, "اول") || برابر(arg, "primes")) { برگردان app_primes(); }
+    اگر (برابر(arg, "ب‌م‌م") || برابر(arg, "gcd")) { برگردان app_gcd(); }
+    اگر (برابر(arg, "مرتب‌سازی") || برابر(arg, "sort")) { برگردان app_sort(); }
+    اگر (برابر(arg, "پله") || برابر(arg, "ascii")) { برگردان app_ascii(); }
+    اگر (برابر(arg, "نمایشگر") || برابر(arg, "screen")) { برگردان app_screen(); }
+    اگر (برابر(arg, "حساب") || برابر(arg, "calc")) { برگردان app_calc(); }
+    اگر (برابر(arg, "زندگی") || برابر(arg, "life")) { برگردان app_life(); }
+    اگر (برابر(arg, "حدس") || برابر(arg, "guess")) { برگردان app_guess(); }
+    بنویس("برنامه پیدا نشد. «فهرست» را وارد کنید.\n"); برگردان ۰;
+  }
+  اگر (بردار(p)) { بنویس("فرمان ناشناخته است. «راهنما» را وارد کنید.\n"); }
+  برگردان ۰;
+}
+تابع اصلی() {
+  بنویس("شِل رله‌ـ۱۶ آماده است.\nبرای دیدن فرمان‌ها «راهنما» را بنویسید.\n");
+  تا (۱) {
+    بنویس("› ");
+    بگذار p = 0xd000;
+    بگذار طول = ۰;
+    بگذار c = کلید();
+    تا (c != ۱۰) {
+      اگر (طول < ۶۳) { بنشان(p + طول, c); طول = طول + ۱; نویسه(c); }
+      c = کلید();
     }
-    poke(p + length, 0); putc(10); dispatch(p);
+    بنشان(p + طول, ۰); نویسه(۱۰); فرمان(p);
   }
-  return 0;
+  برگردان ۰;
 }

@@ -1,36 +1,40 @@
-# The Relay-16 workshop
+<div dir="rtl">
 
-Start with **Reading binary words**. The first challenge takes four wires and one carry signal. By the last challenge, a loop written in the high-level language runs on the CPU and sends Fibonacci digits to a terminal.
+# کارگاه رایانهٔ رِله ۱۶
 
-Open a chapter in the browser to get its editable starting experiment. Run it once before changing anything. Predict the result of one change, try it and compare your prediction with the signal or output. The chapter's challenge gives you an observable goal. The suggested experiments explain which internal state to inspect along the way.
+با درس **خواندن واژه‌های دودویی** شروع کنید. در اولین تمرین، با تغییر یک ورودی می‌بینید کدام سیم‌های خروجی روشن می‌شوند. در آخرین تمرین، حلقه‌ای می‌نویسید که روی پردازنده اجرا می‌شود و رقم‌های دنبالهٔ فیبوناچی را روی پایانه می‌نویسد.
 
-| Chapter | Experiment | Evidence to look for |
+هر درس یک آزمایش قابل ویرایش دارد. پیش از هر تغییری، نمونهٔ اولیه را اجرا کنید. نتیجهٔ تغییر یک ورودی یا یک سطر برنامه را پیش‌بینی کنید، آن را امتحان کنید و پیش‌بینی‌تان را با آنچه در مدار یا پردازنده رخ داده بسنجید. بخش چالش هر درس به شما می‌گوید چه نتیجه‌ای باید به دست آورید.
+
+| درس | آزمایش | چه چیزی را ببینیم؟ |
 | --- | --- | --- |
-| 1. Reading binary words | Choose a four-bit value with the outer bits set. | The sum reads 1001 and the carry stays low. |
-| 2. Boolean decisions | Try every combination of two XOR inputs. | Exactly two rows produce one. |
-| 3. Inside a NAND gate | Find the input pair that clears the output. | The pair agrees with one row in the gate's truth table. |
-| 4. Building arithmetic | Feed an additional one into a full adder. | Sum and carry encode the count of asserted inputs. |
-| 5. Multiplexers and routing | Hold the two data inputs steady and switch the selector. | One data path supplies the output at a time. |
-| 6. Memory and clocks | Store a word, clear the source register, then reload it. | The RAM cell retains its value across the register change. |
-| 7. Registers and buses | Change which register a terminal store reads. | The address stays fixed while the data changes. |
-| 8. The arithmetic logic unit | Add a small operand to 0xffff in the ALU. | The low word becomes a printable character while the carry flag stays set. |
-| 9. Following the datapath | Follow an instruction from its fetch to a terminal write. | Two store instructions produce two device writes. |
-| 10. Machine instructions | Change only the literal in a two-word instruction. | The new immediate appears beside its instruction word in the listing. |
-| 11. Labels and jumps | Retarget a jump using a forward label. | The next instruction address matches the resolved symbol. |
-| 12. Functions and the stack | Trace an argument and return value through a function call. | The caller resumes with the value calculated by the callee. |
-| 13. From source to machine code | Extend a loop and inspect its generated comparison. | The loop exits after the comparison changes result. |
-| 14. Memory-mapped output | Send two different characters to the terminal. | Both writes target address `0xff00`. |
-| 15. Booting a shell | Request command help from the running monitor. | The guest responds to input and returns to a prompt. |
-| 16. Tracing a complete application | Extend a Fibonacci loop to six terms. | Source, assembly, ALU operands and terminal writes describe the same program. |
+| ۱. خواندن واژه‌های دودویی | در یک واژهٔ چهاربیتی، دو بیتِ دو سر آن را روشن کنید. | حاصل جمع ۱۰۰۱ است و نقلیِ خروجی صفر می‌ماند. |
+| ۲. تصمیم‌گیری با منطق بولی | هر چهار ترکیبِ دو ورودی XOR را امتحان کنید. | دقیقاً دو سطر از جدول درستی خروجی یک دارند. |
+| ۳. گیت NAND از نزدیک | ورودی‌هایی را پیدا کنید که خروجی را صفر می‌کنند. | فقط یک سطر از جدول درستی با این حالت جور درمی‌آید. |
+| ۴. ساخت جمع‌کننده | بیت نقلیِ ورودیِ یک جمع‌کنندهٔ کامل را تغییر دهید. | دو بیتِ نقلی و جمع روی هم تعداد ورودی‌های یک را نشان می‌دهند. |
+| ۵. انتخاب مسیر داده با مالتی‌پلکسر | دو ورودی داده را ثابت نگه دارید و سیم انتخاب را تغییر دهید. | خروجی هر بار مقدار یکی از دو ورودی را می‌گیرد. |
+| ۶. حافظه و کلاک | واژه‌ای را ذخیره کنید، ثبات مبدأ را صفر کنید و واژه را دوباره بارگذاری کنید. | پس از صفر شدن ثبات، مقدار خانهٔ حافظه باقی می‌ماند. |
+| ۷. ثبات‌ها و گذرگاه‌ها | ثباتی را عوض کنید که دادهٔ پایانه را تأمین می‌کند. | نشانی همان است، اما مقدار گذرگاه داده تغییر می‌کند. |
+| ۸. واحد حساب و منطق | در واحد حساب و منطق، عدد کوچکی را به `0xffff` اضافه کنید. | شانزده بیت پایین، کد یک نویسهٔ قابل چاپ را می‌سازند و پرچم نقلی یک می‌شود. |
+| ۹. دنبال کردن مسیر داده | دستور را از واکشی تا نوشتن در پایانه دنبال کنید. | هر یک از دو دستور ذخیره، یک بار روی دستگاه می‌نویسد. |
+| ۱۰. دستورهای ماشین | مقدار ثابت یک دستور دوواژه‌ای را تغییر دهید. | در فهرست کد ماشین، واژهٔ دستور ثابت مانده و واژهٔ عملوند بلافصل تغییر کرده است. |
+| ۱۱. برچسب و پرش | مقصد پرش را به برچسبی در ادامهٔ برنامه تغییر دهید. | نشانی دستور بعدی همان نشانیِ ثبت‌شده برای برچسب است. |
+| ۱۲. تابع‌ها و پشته | آرگومان یک تابع و مقدار بازگشتی آن را دنبال کنید. | فراخواننده با مقداری که تابع محاسبه کرده ادامه می‌دهد. |
+| ۱۳. از کد مبدأ تا کد ماشین | تعداد دورهای حلقه را تغییر دهید و مقایسهٔ متناظر را ببینید. | با تغییر نتیجهٔ مقایسه، اجرای برنامه از حلقه خارج می‌شود. |
+| ۱۴. خروجی با نشانی حافظه | دو نویسهٔ متفاوت را روی پایانه بنویسید. | نشانی مقصدِ هر دو نوشتن `0xff00` است. |
+| ۱۵. راه‌اندازی پوستهٔ فرمان | پس از بالا آمدن دستگاه، از پوسته راهنمای فرمان‌ها را بخواهید. | پوسته پاسخ را چاپ می‌کند و برای فرمان بعدی آماده می‌شود. |
+| ۱۶. ردیابی یک برنامهٔ کامل | حلقهٔ فیبوناچی را تا شش جمله ادامه دهید. | می‌توانید هر رقم پایانه را به مقدار متغیر، دستور اسمبلی و دادهٔ ارسالی مربوط کنید. |
 
-## Following a result back to its source
+## سه آزمایش برای دنبال کردن نتیجه تا مبدأ
 
-In chapter 6, put an ordinary RAM address such as `0x0200` in the address register. A store changes the addressed cell. Clearing the data register afterward shows that RAM has a copy. Using `0xff00` instead changes the experiment into terminal output. Choose a RAM cell outside the loaded program so your experiment preserves its instructions.
+در درس ۶ نشانی یک خانهٔ حافظه، مثلاً `0x0200`، را در ثبات نشانی بگذارید. دستور ذخیره مقدار آن خانه را تغییر می‌دهد. بعد از صفر کردن ثباتِ داده می‌توانید ببینید که حافظه هنوز نسخهٔ قبلی را دارد. حالا با نشانی `0xff00` آزمایش کنید تا همان دستور روی پایانه بنویسد. برای تجربه با حافظهٔ عادی، خانه‌ای بیرون از محدودهٔ برنامه انتخاب کنید تا دستورهای برنامه حفظ شوند.
 
-In chapter 11, first predict the word address of the destination. A load-immediate uses an extra word. Counting editor lines therefore gives a different answer from counting encoded words. The assembler's symbol table lets you check the prediction.
+در درس ۱۱ پیش‌بینی کنید که برچسب مقصد در کدام نشانی است. دستور بارگذاری بلافصل برای مقدار ثابتش یک واژهٔ اضافی دارد. با شمردن واژه‌های کد ماشین می‌توانید نشانی مقصد را حساب کنید و پیش‌بینی‌تان را با جدول نمادهای اسمبلر بسنجید.
 
-In chapter 16, inspect an iteration in which the current terms are 2 and 3. One addition gives the next term, 5. A different addition turns the current term into its ASCII digit. Follow the operands to tell those instructions apart. The terminal receives character code 50 when it displays the digit 2.
+در درس ۱۶ به دوری از حلقه برسید که دو جملهٔ فعلی ۲ و ۳ هستند. یکی از جمع‌ها جملهٔ بعدی، یعنی ۵ را می‌سازد. جمع دیگری جملهٔ فعلی را به کد اَسکیِ رقم تبدیل می‌کند. عملوندها را بخوانید تا این دو دستور را از هم تشخیص دهید. هنگامی که رقم لاتین `2` روی پایانه ظاهر می‌شود، پایانه مقدار ۵۰ را دریافت کرده است.
 
-## Implementation links
+## پیوند به پیاده‌سازی
 
-The [chapter definitions](../src/ui/lessons.js) contain the starting inputs and expected observations. The [logic circuits](../src/machine/logic.js), [sequential components](../src/machine/sequential.js), [CPU](../src/machine/cpu.js), [ISA](../src/machine/isa.js), [assembler](../src/machine/assembler.js), [compiler](../src/language/compiler.js), [devices](../src/machine/devices.js) and [monitor source](../examples/monitor.seed) implement the layers explored in the chapters.
+ورودی‌های آغازین و نتیجهٔ مورد انتظارِ چالش‌ها در [تعریف درس‌ها](../src/ui/lessons.js) قرار دارند. برای بخش سخت‌افزار به [مدارهای منطقی](../src/machine/logic.js)، [اجزای ترتیبی](../src/machine/sequential.js)، [پردازنده](../src/machine/cpu.js) و [مجموعه‌دستورها](../src/machine/isa.js) سر بزنید. لایه‌های بعدی را در [اسمبلر](../src/machine/assembler.js)، [کامپایلر](../src/language/compiler.js)، [دستگاه‌های ورودی و خروجی](../src/machine/devices.js) و [کد پوستهٔ فرمان](../examples/monitor.seed) ببینید.
+
+</div>

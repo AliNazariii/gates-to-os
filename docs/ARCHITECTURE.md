@@ -1,9 +1,47 @@
-# Relay-16 architecture
+# معماری رایانهٔ Relay-16
 
-Relay-16 is a non-pipelined, word-addressed teaching computer. Its 65,536 addresses and eight registers each hold a 16-bit word. Reset clears registers, RAM and devices, copies the assembled image at address zero, initializes R7 (SP) to 0xF000 and starts fetching at zero. R6 is the compiler's frame pointer. The register file, PC, IR and control latches are behavioral state. The ALU has interchangeable NAND-derived and native implementations.
+Relay-16 یک رایانهٔ آموزشی با هشت ثبات ۱۶ بیتی و ۶۵٬۵۳۶ نشانی است. هر نشانی یک **کلمهٔ ۱۶ بیتی** را مشخص می‌کند. دستورها و داده‌ها در یک فضای نشانی مشترک قرار دارند. در هر لحظه تنها یک دستور در حال اجراست.
 
-Each instruction takes five rising edges. Fetch reads memory at PC into IR and increments PC. Decode separates fields, reads a second word when needed and increments PC again. Execute samples its register operands and computes an ALU result, effective address or branch decision. Memory performs one requested data transaction. Write-back commits destination registers, flags and any redirect of PC. Stack addressing uses the pre-instruction SP. An invalid instruction stops the machine with a diagnostic. Reset is reproducible. The UI displays the last completed edge.
+با بازنشانی، رایانه ثبات‌ها، حافظه، صف ورودی و خروجی دستگاه‌ها را پاک می‌کند، تصویر برنامه را از نشانی صفر در حافظه می‌گذارد و `PC` را صفر می‌کند. در ابتدا `R7` یا اشاره‌گر پشته (`SP`) برابر `0xF000` است. کامپایلر از `R6` به‌عنوان اشاره‌گر قاب تابع استفاده می‌کند. ثبات‌ها، شمارندهٔ برنامه، ثبات دستور و واحد کنترل پردازنده با مدل رفتاری پیاده شده‌اند. برای عملیات حساب و منطق می‌توان میان مدار ساخته‌شده از NAND و پیاده‌سازی سریع انتخاب کرد.
 
-The memory range 0x0000–0xEFFF holds program, data and a descending stack. There is no hardware protection. 0xF000–0xF0FF is a 16×16, row-major, one-word-per-pixel framebuffer (low bit). 0xFF00 accepts an ASCII output byte, 0xFF01 consumes one queued input byte (zero if empty), 0xFF02 reports queued bytes, 0xFF03 reads the retired instruction counter modulo 65536, and 0xFF04 clears the terminal on write. Inspecting a device never consumes input. Remaining addresses store RAM.
+## اجرای یک دستور
 
-The compiler pushes argument values left to right. CALL pushes its return address. The callee pushes the old R6 and sets R6 to SP, then reserves a fixed number of local words below R6. The last argument lives at [R6 + 2]. Return places the result in R0, restores SP and R6 and executes RET. The caller releases its arguments. R0–R5 are caller-saved. Code, stack and devices share one address space and unchecked programs can overwrite any of them.
+هر دستور معتبر پنج لبهٔ بالاروندهٔ ساعت طول می‌کشد. صفحهٔ پردازنده نتیجهٔ آخرین لبهٔ اجراشده را نشان می‌دهد.
+
+| لبه | مرحله | رخداد قابل مشاهده |
+| --- | --- | --- |
+| ۱ | واکشی (`Fetch`) | کلمهٔ نشانی `PC` در ثبات دستور (`IR`) قرار می‌گیرد و `PC` یک واحد جلو می‌رود. |
+| ۲ | رمزگشایی (`Decode`) | پردازنده کد عمل و ثبات‌ها را استخراج می‌کند. برای دستور دوکلمه‌ای، کلمهٔ دوم را می‌خواند و دوباره `PC` را جلو می‌برد. |
+| ۳ | اجرا (`Execute`) | پردازنده ثبات‌های مورد نیاز را می‌خواند و نتیجهٔ حسابی، نشانی مؤثر یا شرط پرش را محاسبه می‌کند. |
+| ۴ | حافظه (`Memory`) | اگر دستور به داده نیاز داشته باشد، یک کلمه خوانده یا نوشته می‌شود. خواندن صف ورودی در همین مرحله یک واحد از آن برمی‌دارد. |
+| ۵ | ثبت نتیجه (`Write-back`) | نتیجه در ثبات مقصد و پرچم‌ها ثبت می‌شود. پرش مسیر `PC` را تغییر می‌دهد و شمارندهٔ دستورهای کامل‌شده یک واحد زیاد می‌شود. |
+
+مثلاً در `LD R0, [R1]` می‌توان دادهٔ روی گذرگاه را در لبهٔ چهارم دید، در حالی که تغییر `R0` روی لبهٔ پنجم رخ می‌دهد. دستور نامعتبر هنگام رمزگشایی ماشین را همراه با پیام خطا متوقف می‌کند. جزئیات قالب دودویی و رفتار پرچم‌ها در [مجموعه‌دستورها](ISA.md) آمده است.
+
+## نقشهٔ حافظه و دستگاه‌ها
+
+| نشانی | دسترسی | رفتار |
+| --- | --- | --- |
+| `0x0000–0xEFFF` | خواندن و نوشتن | برنامه، داده‌ها و پشته. پشته به سمت نشانی‌های کوچک‌تر رشد می‌کند. |
+| `0xF000–0xF0FF` | خواندن و نوشتن | نمایشگر ۱۶ در ۱۶. پیکسل ستون `x` و سطر `y` در `0xF000 + 16*y + x` است. بیت کم‌ارزش کلمه روشن یا خاموش بودن آن را تعیین می‌کند. |
+| `0xFF00` (`TX`) | نوشتن | هر کلمه یک واحد کد UTF-16 به ترمینال می‌فرستد. |
+| `0xFF01` (`RX`) | خواندن | یک واحد کد UTF-16 از ابتدای صف صفحه‌کلید برمی‌دارد. اگر صف خالی باشد، صفر می‌دهد. |
+| `0xFF02` (`READY`) | خواندن | تعداد واحدهای کد موجود در صف را تا سقف ۶۵٬۵۳۵ برمی‌گرداند. |
+| `0xFF03` (`TIMER`) | خواندن | ۱۶ بیت کم‌ارزش شمارندهٔ دستورهای کامل‌شده را می‌دهد. واحد آن دستور است. |
+| `0xFF04` (`CLEAR`) | نوشتن | نوشتن هر مقداری نمایش ترمینال را پاک می‌کند. |
+| سایر نشانی‌ها | خواندن و نوشتن | مانند خانه‌های عادی RAM رفتار می‌کنند. |
+
+خواندن `TX` و `CLEAR` صفر می‌دهد. نوشتن در `RX`، `READY` و `TIMER` اثری روی این دستگاه‌ها ندارد. بررسی حافظه در رابط کاربری ورودی را از صف حذف نمی‌کند. بیشتر حروف فارسی و همهٔ نویسه‌های ASCII یک کلمه می‌گیرند. مثلاً فرستادن «🙂» به دو نوشتن پیاپی در `TX` نیاز دارد. رشته‌های زبان Seed با یک کلمهٔ صفر پایان می‌یابند.
+
+## فراخوانی تابع
+
+فراخواننده آرگومان‌ها را از چپ به راست روی پشته می‌گذارد. `CALL` نشانی دستور بعدی را ذخیره می‌کند. تابع ابتدا `R6` قدیمی را روی پشته می‌گذارد، `R6` را برابر `SP` می‌کند و فضای متغیرهای محلی را در نشانی‌های پایین‌تر رزرو می‌کند.
+
+| مکان نسبت به `R6` | محتوا |
+| --- | --- |
+| `[R6 + 2]` | آخرین آرگومان؛ آرگومان‌های قبلی در نشانی‌های بزرگ‌تر قرار می‌گیرند. |
+| `[R6 + 1]` | نشانی بازگشت |
+| `[R6]` | مقدار قبلی `R6` |
+| `[R6 - 1]` و پایین‌تر | متغیرهای محلی و عناصر آرایه |
+
+نتیجه در `R0` برمی‌گردد. تابع `SP` و `R6` را بازیابی می‌کند و `RET` نشانی بازگشت را از پشته می‌خواند. آزاد کردن آرگومان‌ها با فراخواننده است. ثبات‌های `R0` تا `R5` ممکن است هنگام فراخوانی تغییر کنند. حافظه حفاظت سخت‌افزاری ندارد و پشته می‌تواند با داده یا کد برخورد کند. [پردازنده](../src/machine/cpu.js) و [گذرگاه و دستگاه‌ها](../src/machine/devices.js)

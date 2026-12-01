@@ -1,67 +1,85 @@
 /** A chapter starts with a working experiment. Its expected result belongs to the challenge. */
 export const lessons = [
   {
-    title: 'Reading binary words',
-    objective: 'Recognize the value of each bit in a four-bit word.',
-    explanation: 'From right to left, the four positions have weights 1, 2, 4 and 8. The same four wires can represent any integer from 0 to 15. A fifth wire carries overflow out of the adder.',
-    experiment: 'Keep B and carry-in at zero. Try A = 1, 2, 4 and 8. Compare the output in binary after each change.',
-    challenge: 'Light the highest and lowest sum bits together. The four-bit result should read 1001 with no carry-out.',
-    kind: 'circuit',
-    starter: { name: 'ADD4', inputs: { a: 8, b: 0, cin: 0 } },
+    title: "خواندن واژه‌های دودویی",
+    objective: "ارزش هر بیت را در یک واژهٔ چهاربیتی پیدا کنید.",
+    explanation:
+      "از راست به چپ، بیت‌ها به‌ترتیب ارزش ۱، ۲، ۴ و ۸ دارند. با همین چهار سیم می‌توان هر عدد صحیح از ۰ تا ۱۵ را نمایش داد. در جمع‌کننده، سیم پنجمی هم برای نقلیِ خروجی وجود دارد.",
+    experiment:
+      "ورودی B و نقلیِ ورودی را صفر نگه دارید. مقدار A را به‌ترتیب روی ۱، ۲، ۴ و ۸ بگذارید. هر بار ببینید کدام بیت در خروجیِ دودویی روشن می‌شود.",
+    challenge:
+      "بالاترین و پایین‌ترین بیتِ حاصل جمع را هم‌زمان روشن کنید. خروجی باید ۱۰۰۱ باشد و نقلیِ خروجی صفر بماند.",
+    kind: "circuit",
+    starter: { name: "ADD4", inputs: { a: 8, b: 0, cin: 0 } },
     expected: { sum: 9, cout: 0 },
-    path: 'src/machine/logic.js',
+    path: "src/machine/logic.js",
   },
   {
-    title: 'Boolean decisions',
-    objective: 'Identify when two binary signals disagree.',
-    explanation: 'XOR produces one when exactly one input is one. An expression such as A XOR B describes a physical pattern of gates as well as a row in a truth table.',
-    experiment: 'Start with both inputs low. Toggle A, then toggle B. Find the row in the truth table that matches each pair.',
-    challenge: 'Choose inputs for which the XOR output is one. Find a second way to produce the same output.',
-    kind: 'circuit',
-    starter: { name: 'XOR', inputs: { a: 0, b: 0 } },
+    title: "تصمیم‌گیری با منطق بولی",
+    objective: "تشخیص دهید چه زمانی دو سیگنال دودویی مقدار متفاوتی دارند.",
+    explanation:
+      "گیت XOR وقتی یک می‌دهد که دقیقاً یکی از دو ورودی آن یک باشد. جدول درستی، خروجی این مدار را برای هر ترکیب از ورودی‌ها نشان می‌دهد.",
+    experiment:
+      "هر دو ورودی را صفر کنید. ابتدا A و سپس B را تغییر دهید. بعد از هر تغییر، سطر متناظر را در جدول درستی پیدا کنید.",
+    challenge:
+      "ورودی‌ها را طوری تنظیم کنید که خروجی XOR یک شود. سپس یک ترکیب دیگر هم پیدا کنید که همین خروجی را بدهد.",
+    kind: "circuit",
+    starter: { name: "XOR", inputs: { a: 0, b: 0 } },
     expected: { out: 1 },
-    path: 'src/machine/logic.js',
+    path: "src/machine/logic.js",
   },
   {
-    title: 'Inside a NAND gate',
-    objective: 'Predict the single input combination that clears NAND.',
-    explanation: 'NAND inverts the result of AND. If both input wires are tied to the same signal, the gate inverts that signal. Larger components can reuse NAND to build other Boolean operations.',
-    experiment: 'Set both inputs low and record the output. Change only one input. Inspect the truth table before changing the other.',
-    challenge: 'Set the inputs so the output wire goes low.',
-    kind: 'circuit',
-    starter: { name: 'NAND', inputs: { a: 0, b: 0 } },
+    title: "گیت NAND از نزدیک",
+    objective: "پیش‌بینی کنید در کدام حالت خروجی NAND صفر می‌شود.",
+    explanation:
+      "گیت NAND خروجی AND را معکوس می‌کند. اگر هر دو ورودی NAND را به یک سیگنال وصل کنید، خروجی معکوس همان سیگنال می‌شود. از این ویژگی می‌توان برای ساختن گیت‌های دیگر استفاده کرد.",
+    experiment:
+      "هر دو ورودی را صفر کنید و خروجی را بخوانید. فقط یکی از ورودی‌ها را تغییر دهید. پیش از تغییر ورودی دوم، نتیجه را از روی جدول درستی پیش‌بینی کنید.",
+    challenge: "ورودی‌ها را طوری تنظیم کنید که مقدار سیم خروجی صفر شود.",
+    kind: "circuit",
+    starter: { name: "NAND", inputs: { a: 0, b: 0 } },
     expected: { out: 0 },
-    path: 'src/machine/logic.js',
+    path: "src/machine/logic.js",
   },
   {
-    title: 'Building arithmetic',
-    objective: 'Follow carry-in through a full adder.',
-    explanation: 'A full adder counts three one-bit inputs. The sum wire reports the low bit of the count. The carry wire reports its high bit. Connecting carry-out to the next position lets the same circuit add wider words.',
-    experiment: 'Add one and one with carry-in low. Predict which output changes when carry-in rises.',
-    challenge: 'Make the count three. Both sum and carry-out must be high.',
-    kind: 'circuit',
-    starter: { name: 'FULL', inputs: { a: 1, b: 1, cin: 0 } },
+    title: "ساخت جمع‌کننده",
+    objective: "اثر بیت نقلیِ ورودی را در یک جمع‌کنندهٔ کامل دنبال کنید.",
+    explanation:
+      "جمع‌کنندهٔ کامل سه بیت را جمع می‌کند. بیت کم‌ارزشِ حاصل روی سیم جمع و بیت پرارزش آن روی سیم نقلی قرار می‌گیرد. با اتصال نقلیِ یک مرتبه به ورودیِ مرتبهٔ بعد می‌توان واژه‌های بزرگ‌تر را جمع کرد.",
+    experiment:
+      "با نقلیِ ورودی صفر، یک و یک را جمع کنید. پیش‌بینی کنید اگر نقلیِ ورودی هم یک شود، کدام خروجی تغییر می‌کند.",
+    challenge:
+      "مجموع سه ورودی را به سه برسانید. هر دو خروجی، یعنی جمع و نقلی، باید یک شوند.",
+    kind: "circuit",
+    starter: { name: "FULL", inputs: { a: 1, b: 1, cin: 0 } },
     expected: { sum: 1, cout: 1 },
-    path: 'src/machine/logic.js',
+    path: "src/machine/logic.js",
   },
   {
-    title: 'Multiplexers and routing',
-    objective: 'Use a separate control signal to select a data input.',
-    explanation: 'A two-input multiplexer connects one of two data values to one output. A control wire says which input to forward. CPUs use the same idea when several components can supply an operand.',
-    experiment: 'Give A and B different values. Hold the data inputs steady while you change the select signal.',
-    challenge: 'Leave A low and B high. Route B to the output.',
-    kind: 'circuit',
-    starter: { name: 'MUX', inputs: { a: 0, b: 1, sel: 0 } },
+    title: "انتخاب مسیر داده با مالتی‌پلکسر",
+    objective: "با یک سیگنال کنترلی، ورودیِ متصل به خروجی را انتخاب کنید.",
+    explanation:
+      "مالتی‌پلکسر دو ورودی داده و یک خروجی دارد. سیم انتخاب تعیین می‌کند مقدار کدام ورودی به خروجی برسد. پردازنده هم برای انتخاب میان چند منبع داده از همین ایده استفاده می‌کند.",
+    experiment:
+      "برای A و B مقدارهای متفاوت بگذارید. این دو مقدار را ثابت نگه دارید و فقط سیگنال انتخاب را تغییر دهید.",
+    challenge:
+      "ورودی A را صفر و B را یک نگه دارید. مسیر B را به خروجی وصل کنید.",
+    kind: "circuit",
+    starter: { name: "MUX", inputs: { a: 0, b: 1, sel: 0 } },
     expected: { out: 1 },
-    path: 'src/machine/logic.js',
+    path: "src/machine/logic.js",
   },
   {
-    title: 'Memory and clocks',
-    objective: 'Distinguish a stored word from the register that supplied it.',
-    explanation: 'A store samples its source and writes a word at the selected address during the memory stage. Later changes to the source register leave that word intact. A load can bring the stored bits back into a register.',
-    experiment: 'Follow address 0x0200 through the store. R0 is then cleared. Step through the load and compare the RAM cell with R0.',
-    challenge: 'Change the original data word so that the reloaded character spells M. Keep the clear and the load in the program.',
-    kind: 'assembly',
+    title: "حافظه و کلاک",
+    objective:
+      "ببینید بعد از تغییر یک ثبات، چه بر سر نسخهٔ ذخیره‌شده در حافظه می‌آید.",
+    explanation:
+      "دستور ذخیره، مقدار ثبات مبدأ را می‌خواند و در مرحلهٔ دسترسی به حافظه در نشانی مقصد می‌نویسد. این مقدار در آن خانه باقی می‌ماند تا دوباره در همان نشانی بنویسید. دستور بارگذاری می‌تواند مقدارش را به یک ثبات برگرداند.",
+    experiment:
+      "هنگام اجرای دستور ذخیره، خانهٔ 0x0200 را زیر نظر بگیرید. برنامه سپس R0 را صفر می‌کند. دستور بارگذاری را گام‌به‌گام اجرا و دوباره مقدار آن خانه را با R0 مقایسه کنید.",
+    challenge:
+      "مقدار اولیهٔ داده را طوری تغییر دهید که پس از بارگذاری دوباره، نویسهٔ لاتین «M» چاپ شود. دستورهای صفر کردن ثبات و بارگذاری را نگه دارید.",
+    kind: "assembly",
     starter: `LDI R2, 0x0200
 LDI R0, 76
 ST R0, [R2]
@@ -70,77 +88,93 @@ LD R0, [R2]
 LDI R1, 0xff00
 ST R0, [R1]
 HALT`,
-    expected: 'M',
-    path: 'src/machine/cpu.js',
+    expected: "M",
+    path: "src/machine/cpu.js",
   },
   {
-    title: 'Registers and buses',
-    objective: 'Track the register selected as the source of a store.',
-    explanation: 'Register numbers select entries in the register file. A store has an address operand and a data operand. The CPU places their values on different buses during a single memory transaction.',
-    experiment: 'Step up to the store. Compare the words in R0, R1 and R2 with the address and data that reach the terminal.',
-    challenge: 'Keep all three constants. Select the register holding B as the data source for the terminal store.',
-    kind: 'assembly',
+    title: "ثبات‌ها و گذرگاه‌ها",
+    objective: "ثباتی را پیدا کنید که دادهٔ یک دستور ذخیره را تأمین می‌کند.",
+    explanation:
+      "هر ثبات شماره‌ای دارد. دستور ذخیره دو چیز لازم دارد، داده‌ای که باید نوشته شود و نشانی مقصد. هنگام نوشتن، پردازنده این دو مقدار را روی گذرگاه‌های جداگانه قرار می‌دهد.",
+    experiment:
+      "تا دستور ذخیره پیش بروید. مقدار ثبات‌های R0 و R1 و R2 را با نشانی و داده‌ای که به پایانه می‌رسند مقایسه کنید.",
+    challenge:
+      "هر سه مقدار ثابت را نگه دارید. دستور ذخیره را تغییر دهید تا داده را از ثباتی بخواند که کد نویسهٔ لاتین «B» در آن است.",
+    kind: "assembly",
     starter: `LDI R0, 65
 LDI R1, 66
 LDI R2, 0xff00
 ST R0, [R2]
 HALT`,
-    expected: 'B',
-    path: 'src/machine/cpu.js',
+    expected: "B",
+    path: "src/machine/cpu.js",
   },
   {
-    title: 'The arithmetic logic unit',
-    objective: 'Predict a 16-bit sum and its carry flag, then follow that value to output.',
-    explanation: 'R0 starts with sixteen one bits. Adding 66 produces a carry beyond bit 15 and leaves 65 in the low word. The ADD instruction writes those low bits into R0 and records the carry separately.',
-    experiment: 'Step through ADD. Compare the ALU inputs and result with R0 before and after write-back. Check the carry flag and then run the store.',
-    challenge: 'Keep R0 at 0xffff. Change the other operand so that ADD produces the character B and a carry.',
-    kind: 'assembly',
+    title: "واحد حساب و منطق",
+    objective:
+      "حاصل یک جمع ۱۶ بیتی و پرچم نقلیِ آن را پیش‌بینی کنید و مقدار را تا خروجی دنبال کنید.",
+    explanation:
+      "در ابتدا هر شانزده بیت R0 یک است. با افزودن ۶۶، یک بیت نقلی از بیت شمارهٔ ۱۵ بیرون می‌رود و مقدار ۶۵ در شانزده بیت پایین باقی می‌ماند. دستور ADD حاصل ۱۶ بیتی را در R0 و نقلی را در پرچم جداگانه‌ای ثبت می‌کند.",
+    experiment:
+      "دستور ADD را گام‌به‌گام اجرا کنید. پیش و پس از مرحلهٔ نوشتن نتیجه، ورودی‌ها و خروجی واحد حساب و منطق را با R0 مقایسه کنید. پرچم نقلی را بخوانید و سپس دستور ذخیره را اجرا کنید.",
+    challenge:
+      "مقدار اولیهٔ R0 را روی 0xffff نگه دارید. عملوند دوم را طوری تغییر دهید که جمع، کد نویسهٔ لاتین «B» را تولید کند و پرچم نقلی هم یک شود.",
+    kind: "assembly",
     starter: `LDI R0, 0xffff
 LDI R1, 66
 ADD R0, R1
 LDI R2, 0xff00
 ST R0, [R2]
 HALT`,
-    expected: 'B',
-    path: 'src/machine/cpu.js',
+    expected: "B",
+    path: "src/machine/cpu.js",
   },
   {
-    title: 'Following the datapath',
-    objective: 'Trace a value from the instruction stream to an output device.',
-    explanation: 'The program counter supplies an instruction address. Decode identifies the operation. Execution prepares operands. A store finally transfers the value to its destination. The terminal changes only when the device receives a write.',
-    experiment: 'Advance one microstep at a time through the first store. Compare the active components at fetch, decode and memory access.',
-    challenge: 'The terminal receives AA. Change just the second character to B while preserving the two separate device writes.',
-    kind: 'assembly',
+    title: "دنبال کردن مسیر داده",
+    objective: "یک مقدار را از جریان دستورها تا دستگاه خروجی دنبال کنید.",
+    explanation:
+      "شمارندهٔ برنامه نشانی دستور را می‌دهد. در مرحلهٔ رمزگشایی، نوع عملیات مشخص می‌شود و در مرحلهٔ اجرا، پردازنده عملوندها را آماده می‌کند. هنگام ذخیره، داده به مقصد می‌رسد. پایانه پس از دریافت داده، نویسه را نمایش می‌دهد.",
+    experiment:
+      "دستور ذخیرهٔ اول را ریزگام‌به‌ریزگام اجرا کنید. ببینید هنگام واکشی، رمزگشایی و دسترسی به حافظه کدام بخش‌های پردازنده فعال هستند.",
+    challenge:
+      "پایانه فعلاً «AA» دریافت می‌کند. فقط نویسهٔ دوم را به «B» تغییر دهید تا دو بار نوشتن روی دستگاه، خروجی «AB» را بسازد.",
+    kind: "assembly",
     starter: `LDI R1, 0xff00
 LDI R0, 65
 ST R0, [R1]
 LDI R0, 65
 ST R0, [R1]
 HALT`,
-    expected: 'AB',
-    path: 'src/machine/cpu.js',
+    expected: "AB",
+    path: "src/machine/cpu.js",
   },
   {
-    title: 'Machine instructions',
-    objective: 'Locate an immediate operand in the instruction listing.',
-    explanation: 'An assembler turns the mnemonic and register fields into an instruction word. A load-immediate also carries a literal word. Two different literals can share the same operation and destination register.',
-    experiment: 'Assemble the program. Find the literal 0x0030 in the listing. Change the literal, assemble again and identify the word that changed.',
-    challenge: 'Encode the character 9 as the immediate operand in R0. Execute the program and inspect the new literal word.',
-    kind: 'assembly',
+    title: "دستورهای ماشین",
+    objective: "عملوند بلافصل را در فهرست دستورهای کدشده پیدا کنید.",
+    explanation:
+      "اسمبلر نام دستور و شمارهٔ ثبات‌ها را در یک واژهٔ دستور کد می‌کند. دستور بارگذاری بلافصل، واژهٔ دومی هم برای مقدار ثابت دارد. می‌توانید این مقدار را عوض کنید و عملیات و ثبات مقصد را همان‌طور نگه دارید.",
+    experiment:
+      "برنامه را اسمبل کنید و مقدار 0x0030 را در فهرست خروجی پیدا کنید. مقدار ثابت را تغییر دهید و دوباره اسمبل کنید. کدام واژه تغییر کرد؟",
+    challenge:
+      "کد اَسکیِ رقم لاتین «9» را به‌عنوان عملوند بلافصل در R0 بارگذاری کنید. برنامه را اجرا کنید و واژهٔ جدید را در فهرست ببینید.",
+    kind: "assembly",
     starter: `LDI R0, 0x0030
 LDI R1, 0xff00
 ST R0, [R1]
 HALT`,
-    expected: '9',
-    path: 'src/machine/isa.js',
+    expected: "9",
+    path: "src/machine/isa.js",
   },
   {
-    title: 'Labels and jumps',
-    objective: 'Use a symbolic label to change the next instruction address.',
-    explanation: 'Labels give addresses readable names. The assembler resolves a forward reference once it knows where the label falls. A jump changes the program counter to that resolved address.',
-    experiment: 'Find first and second in the symbol table. Predict which address the current jump selects, then step across JMP.',
-    challenge: 'Retarget the jump so the program prints S without executing the first output path.',
-    kind: 'assembly',
+    title: "برچسب و پرش",
+    objective: "با یک برچسب، نشانی دستور بعدی را انتخاب کنید.",
+    explanation:
+      "برچسب به نشانی حافظه یک نام خوانا می‌دهد. اسمبلر جای برچسب‌های جلوتر در برنامه را پیدا می‌کند و نشانی آن‌ها را در کد می‌گذارد. پردازنده هنگام پرش، همین نشانی را در شمارندهٔ برنامه می‌نویسد.",
+    experiment:
+      "برچسب‌های first و second را در جدول نمادها پیدا کنید. پیش‌بینی کنید پرش فعلی کدام نشانی را انتخاب می‌کند، سپس دستور JMP را اجرا کنید.",
+    challenge:
+      "مقصد پرش را طوری عوض کنید که پردازنده مسیر اول را رد کند و نویسهٔ لاتین «S» را چاپ کند.",
+    kind: "assembly",
     starter: `LDI R1, 0xff00
 JMP first
 first:
@@ -151,93 +185,111 @@ second:
 LDI R0, 83
 ST R0, [R1]
 HALT`,
-    expected: 'S',
-    path: 'src/machine/assembler.js',
+    expected: "S",
+    path: "src/machine/assembler.js",
   },
   {
-    title: 'Functions and the stack',
-    objective: 'Follow an argument into a frame and a result back to its caller.',
-    explanation: 'A call saves a return address. Each invocation gets space for its parameters and local values. After a return, execution continues at the caller with the computed result.',
-    experiment: 'Compile and locate the call to advance. Trace it into the function and follow its return. Inspect the stack pointer on either side.',
-    challenge: 'Keep the argument 65. Modify advance so that the caller prints C.',
-    kind: 'language',
-    starter: `fn advance(x) {
-  return x + 1;
+    title: "تابع‌ها و پشته",
+    objective:
+      "ورود آرگومان به قاب پشته و بازگشت نتیجه به فراخواننده را دنبال کنید.",
+    explanation:
+      "هنگام فراخوانی تابع، نشانی بازگشت ذخیره می‌شود. هر بار فراخوانی، روی پشته برای پارامترها و متغیرهای محلی خود جا دارد. با بازگشت از تابع، برنامه از نشانی ذخیره‌شده ادامه می‌یابد و فراخواننده به نتیجه دسترسی دارد.",
+    experiment:
+      "برنامه را کامپایل کنید و محل فراخوانی تابع «بعدی» را پیدا کنید. وارد تابع شوید و تا بازگشت آن پیش بروید. مقدار اشاره‌گر پشته را پیش و پس از فراخوانی مقایسه کنید.",
+    challenge:
+      "آرگومان ۶۵ را نگه دارید. تابع «بعدی» را طوری تغییر دهید که فراخواننده نویسهٔ لاتین «C» را چاپ کند.",
+    kind: "language",
+    starter: `تابع بعدی(عدد) {
+  برگردان عدد + 1;
 }
-fn main() {
-  putc(advance(65));
-  return 0;
+تابع اصلی() {
+  نویسه(بعدی(65));
+  برگردان 0;
 }`,
-    expected: 'C',
-    path: 'src/language/compiler.js',
+    expected: "C",
+    path: "src/language/compiler.js",
   },
   {
-    title: 'From source to machine code',
-    objective: 'Connect a source-level loop to a comparison and a backward jump.',
-    explanation: 'The parser groups the loop condition and body in the syntax tree. Generated instructions evaluate the condition, leave the loop if it fails and otherwise transfer control back after the body.',
-    experiment: 'Inspect the tokens, syntax tree and assembly for the while statement. Follow the generated branch on an iteration that enters and an iteration that leaves.',
-    challenge: 'Change the upper bound so the loop emits ABC exactly once.',
-    kind: 'language',
-    starter: `fn main() {
-  let ch = 65;
-  while (ch < 67) {
-    putc(ch);
-    ch = ch + 1;
+    title: "از کد مبدأ تا کد ماشین",
+    objective:
+      "حلقهٔ کد مبدأ را به دستور مقایسه و پرش به عقب در اسمبلی مرتبط کنید.",
+    explanation:
+      "تجزیه‌گر، شرط و بدنهٔ حلقه را در درخت نحو کنار هم قرار می‌دهد. دستورهای تولیدشده شرط را می‌سنجند. اگر شرط برقرار باشد، بدنه اجرا می‌شود و پرش به عقب، کنترل را به ابتدای حلقه برمی‌گرداند. وقتی شرط برقرار نباشد، اجرای برنامه از بعد حلقه ادامه می‌یابد.",
+    experiment:
+      "نشانه‌ها، درخت نحو و اسمبلی متناظر با حلقهٔ «تا» را ببینید. پرش شرطی را یک بار هنگام ورود به بدنه و یک بار هنگام خروج از حلقه دنبال کنید.",
+    challenge:
+      "کران بالای حلقه را طوری عوض کنید که خروجی دقیقاً سه نویسهٔ لاتین «ABC» باشد.",
+    kind: "language",
+    starter: `تابع اصلی() {
+  بگذار حرف = 65;
+  تا (حرف < 67) {
+    نویسه(حرف);
+    حرف = حرف + 1;
   }
-  return 0;
+  برگردان 0;
 }`,
-    expected: 'ABC',
-    path: 'src/language/compiler.js',
+    expected: "ABC",
+    path: "src/language/compiler.js",
   },
   {
-    title: 'Memory-mapped output',
-    objective: 'Send two characters through the same device address.',
-    explanation: 'A device can assign meaning to a store. At 0xff00 the terminal consumes the character value and appends it to its display. Successive writes to that address produce successive characters.',
-    experiment: 'Run the program and find both terminal writes in the memory history. Compare their addresses and data.',
-    challenge: 'Complete the greeting so the two device writes spell Hi. Uppercase and lowercase letters have different character codes.',
-    kind: 'assembly',
+    title: "خروجی با نشانی حافظه",
+    objective: "دو نویسه را پشت سر هم با نوشتن در یک نشانیِ دستگاه ارسال کنید.",
+    explanation:
+      "دستگاه می‌تواند نوشتن در یک نشانی خاص را به عملی مانند چاپ تبدیل کند. پایانه با هر بار نوشتن در نشانی 0xff00، نویسهٔ دریافتی را به انتهای متن اضافه می‌کند.",
+    experiment:
+      "برنامه را اجرا کنید و هر دو بار نوشتن روی پایانه را در سابقهٔ حافظه پیدا کنید. نشانی و دادهٔ آن‌ها را با هم مقایسه کنید.",
+    challenge:
+      "پیام را کامل کنید تا دو بار نوشتن روی دستگاه، واژهٔ «Hi» را بسازد. کد اَسکیِ حروف کوچک و بزرگ متفاوت است.",
+    kind: "assembly",
     starter: `LDI R1, 0xff00
 LDI R0, 72
 ST R0, [R1]
 LDI R0, 73
 ST R0, [R1]
 HALT`,
-    expected: 'Hi',
-    path: 'src/machine/devices.js',
+    expected: "Hi",
+    path: "src/machine/devices.js",
   },
   {
-    title: 'Booting a shell',
-    objective: 'Send a command to software running on the virtual CPU.',
-    explanation: 'The boot program initializes the machine and enters a command loop. The shell reads characters from the keyboard device, recognizes a command and writes its response to the terminal.',
-    experiment: 'Boot the machine and send info. Watch it accept the command and return to its prompt.',
-    challenge: 'Enter the command that lists available commands. Find echo in its response.',
-    kind: 'shell',
-    starter: 'info',
-    expected: 'echo',
-    path: 'examples/monitor.seed',
+    title: "راه‌اندازی پوستهٔ فرمان",
+    objective: "به برنامه‌ای که روی پردازندهٔ مجازی اجرا می‌شود، فرمان بدهید.",
+    explanation:
+      "برنامهٔ راه‌انداز دستگاه را آماده می‌کند و وارد حلقهٔ دریافت فرمان می‌شود. پوسته نویسه‌ها را از صفحه‌کلید می‌خواند، فرمان را تشخیص می‌دهد و پاسخ آن را روی پایانه می‌نویسد.",
+    experiment:
+      "دستگاه را راه‌اندازی کنید و فرمان «اطلاعات» را بفرستید. پاسخ را بخوانید و ببینید چه زمانی نشانهٔ آماده‌بودن برای فرمان بعدی ظاهر می‌شود.",
+    challenge:
+      "فرمان «راهنما» را بفرستید تا فهرست فرمان‌ها چاپ شود. در پاسخ، فرمان «پژواک» را پیدا کنید.",
+    kind: "shell",
+    starter: "اطلاعات",
+    expected: "پژواک",
+    path: "examples/monitor.seed",
   },
   {
-    title: 'Tracing a complete application',
-    objective: 'Explain how a loop, its state and its output share one execution trace.',
-    explanation: 'Each Fibonacci step keeps two adjacent terms. Save their sum before replacing either term. Adding 48 turns a one-digit term into its ASCII character code.',
-    experiment: 'Run the program, then follow one iteration from the addition in the source to the ALU and on to a terminal write. Compare a and b across the assignments.',
-    challenge: 'Extend the loop to output the first six terms, starting with 1 and 1. Keep one digit per term and no spaces.',
-    kind: 'language',
-    starter: `fn main() {
-  let a = 1;
-  let b = 1;
-  let i = 0;
-  let next = 0;
-  while (i < 4) {
-    putc(a + 48);
-    next = a + b;
-    a = b;
-    b = next;
-    i = i + 1;
+    title: "ردیابی یک برنامهٔ کامل",
+    objective:
+      "محاسبهٔ هر دور حلقه را به تغییر متغیرهای آن و نویسه‌ای که چاپ می‌شود پیوند دهید.",
+    explanation:
+      "در هر گام فیبوناچی، دو جملهٔ پیاپی را نگه می‌داریم. پیش از جایگزین کردن هر کدام، جمعشان را ذخیره می‌کنیم. افزودن ۴۸ به یک عدد تک‌رقمی، کد اَسکیِ رقم لاتین آن را می‌دهد.",
+    experiment:
+      "برنامه را اجرا کنید. در یک دور حلقه، جمع‌ها را از کد مبدأ تا واحد حساب و منطق دنبال کنید و دادهٔ نوشته‌شده روی پایانه را بخوانید. مقدار متغیرهای «الف» و «ب» را پیش و پس از انتساب‌ها مقایسه کنید.",
+    challenge:
+      "حلقه را طوری تغییر دهید که شش جملهٔ اول دنباله را با دو جملهٔ آغازین ۱ و ۱ چاپ کند. هر جمله باید یک رقم لاتین باشد و بین رقم‌ها فاصله‌ای نیاید.",
+    kind: "language",
+    starter: `تابع اصلی() {
+  بگذار الف = 1;
+  بگذار ب = 1;
+  بگذار شمارنده = 0;
+  بگذار بعد = 0;
+  تا (شمارنده < 4) {
+    نویسه(الف + 48);
+    بعد = الف + ب;
+    الف = ب;
+    ب = بعد;
+    شمارنده = شمارنده + 1;
   }
-  return 0;
+  برگردان 0;
 }`,
-    expected: '112358',
-    path: 'src/language/compiler.js',
+    expected: "112358",
+    path: "src/language/compiler.js",
   },
 ];
