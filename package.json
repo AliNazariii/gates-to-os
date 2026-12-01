@@ -10,5 +10,10 @@
     "test:e2e": "playwright test",
     "bench": "node scripts/bench.js"
   },
-  "engines": {"node": ">=22"}
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
 }
