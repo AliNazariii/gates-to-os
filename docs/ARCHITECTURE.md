@@ -1,0 +1,9 @@
+# Relay-16 architecture
+
+Relay-16 is a non-pipelined, word-addressed teaching computer. Its 65,536 addresses and eight registers each hold a 16-bit word. Reset clears registers, RAM and devices, copies the assembled image at address zero, initializes R7 (SP) to 0xF000 and starts fetching at zero. R6 is the compiler's frame pointer. The register file, PC, IR and control latches are behavioral state. The ALU has interchangeable NAND-derived and native implementations.
+
+Each instruction takes five rising edges. Fetch reads memory at PC into IR and increments PC. Decode separates fields, reads a second word when needed and increments PC again. Execute samples its register operands and computes an ALU result, effective address or branch decision. Memory performs one requested data transaction. Write-back commits destination registers, flags and any redirect of PC. Stack addressing uses the pre-instruction SP. An invalid instruction stops the machine with a diagnostic. Reset is reproducible. The UI displays the last completed edge.
+
+The memory range 0x0000–0xEFFF holds program, data and a descending stack. There is no hardware protection. 0xF000–0xF0FF is a 16×16, row-major, one-word-per-pixel framebuffer (low bit). 0xFF00 accepts an ASCII output byte, 0xFF01 consumes one queued input byte (zero if empty), 0xFF02 reports queued bytes, 0xFF03 reads the retired instruction counter modulo 65536, and 0xFF04 clears the terminal on write. Inspecting a device never consumes input. Remaining addresses store RAM.
+
+The compiler pushes argument values left to right. CALL pushes its return address. The callee pushes the old R6 and sets R6 to SP, then reserves a fixed number of local words below R6. The last argument lives at [R6 + 2]. Return places the result in R0, restores SP and R6 and executes RET. The caller releases its arguments. R0–R5 are caller-saved. Code, stack and devices share one address space and unchecked programs can overwrite any of them.
