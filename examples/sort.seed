@@ -1,0 +1,27 @@
+fn main() {
+  let values[4];
+  values[0] = 9;
+  values[1] = 2;
+  values[2] = 7;
+  values[3] = 1;
+  let end = 3;
+  while (end > 0) {
+    let j = 0;
+    while (j < end) {
+      if (values[j] > values[j + 1]) {
+        let temp = values[j];
+        values[j] = values[j + 1];
+        values[j + 1] = temp;
+      }
+      j = j + 1;
+    }
+    end = end - 1;
+  }
+  let i = 0;
+  while (i < 4) {
+    print(values[i]); putc(' ');
+    i = i + 1;
+  }
+  putc(10);
+  return 0;
+}

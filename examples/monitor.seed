@@ -1,0 +1,67 @@
+// The monitor owns its input buffer at 0xD000. Commands are ASCII lines.
+fn idle() { return 0; }
+fn readkey() {
+  while (ready() == 0) { idle(); }
+  return getc();
+}
+fn matches(at, text) {
+  while (peek(text) != 0) {
+    if (peek(at) != peek(text)) { return 0; }
+    at = at + 1;
+    text = text + 1;
+  }
+  return peek(at) == 0 || peek(at) == ' ';
+}
+fn decimal(at) {
+  let n = 0;
+  while (peek(at) >= '0' && peek(at) <= '9') {
+    n = n * 10 + peek(at) - '0'; at = at + 1;
+  }
+  return n;
+}
+fn dispatch(p) {
+  if (matches(p, "help")) { puts("help echo clear info list run mem\n"); return 0; }
+  if (matches(p, "info")) { puts("Relay-16 / 64K words / Monitor 1.0\n"); return 0; }
+  if (matches(p, "list")) { puts("hello fib factorial primes gcd sort ascii screen calc guess\n"); return 0; }
+  if (matches(p, "clear")) { clear(); return 0; }
+  if (matches(p, "echo")) {
+    if (peek(p + 4) == ' ') { puts(p + 5); }
+    putc(10); return 0;
+  }
+  if (matches(p, "mem")) {
+    if (peek(p + 3) == ' ') { print(peek(decimal(p + 4))); putc(10); }
+    else { puts("mem <decimal address>\n"); }
+    return 0;
+  }
+  if (matches(p, "run") && peek(p + 3) == ' ') {
+    p = p + 4;
+    if (matches(p, "hello")) { return app_hello(); }
+    if (matches(p, "fib")) { return app_fib(); }
+    if (matches(p, "factorial")) { return app_factorial(); }
+    if (matches(p, "primes")) { return app_primes(); }
+    if (matches(p, "gcd")) { return app_gcd(); }
+    if (matches(p, "sort")) { return app_sort(); }
+    if (matches(p, "ascii")) { return app_ascii(); }
+    if (matches(p, "screen")) { return app_screen(); }
+    if (matches(p, "calc")) { return app_calc(); }
+    if (matches(p, "guess")) { return app_guess(); }
+    puts("Unknown application. Type list.\n"); return 0;
+  }
+  if (peek(p)) { puts("Unknown command. Type help.\n"); }
+  return 0;
+}
+fn main() {
+  puts("Relay monitor 1.0\nType help for commands.\n");
+  while (1) {
+    puts("> ");
+    let p = 0xd000;
+    let length = 0;
+    let c = readkey();
+    while (c != 10) {
+      if (length < 63) { poke(p + length, c); length = length + 1; putc(c); }
+      c = readkey();
+    }
+    poke(p + length, 0); putc(10); dispatch(p);
+  }
+  return 0;
+}

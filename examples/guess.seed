@@ -1,0 +1,12 @@
+fn guess_key() { while (ready() == 0) {} return getc(); }
+fn main() {
+  puts("Guess a digit (0-9): ");
+  let guess = guess_key() - '0';
+  while (guess_key() != 10) {}
+  while (guess != 7) {
+    if (guess < 7) { puts("Higher.\n"); } else { puts("Lower.\n"); }
+    guess = guess_key() - '0';
+    while (guess_key() != 10) {}
+  }
+  puts("Correct!\n"); return 0;
+}

@@ -1,0 +1,14 @@
+fn calc_key() { while (ready() == 0) {} return getc(); }
+fn main() {
+  puts("Enter digit, operator, digit (e.g. 7*8): ");
+  let a = calc_key() - '0'; let op = calc_key(); let b = calc_key() - '0';
+  while (calc_key() != 10) {}
+  if (a < 0 || b < 0 || a > 9 || b > 9) { puts("Expected digits.\n"); return 0; }
+  if (op == '+') { print(a + b); }
+  else { if (op == '-') { print(a - b); }
+    else { if (op == '*') { print(a * b); }
+      else { if (op == '/') { print(a / b); } else { puts("Unknown operator"); } }
+    }
+  }
+  putc(10); return 0;
+}

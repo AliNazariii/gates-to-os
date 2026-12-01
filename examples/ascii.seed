@@ -1,0 +1,9 @@
+fn main() {
+  let y = 1;
+  while (y <= 5) {
+    let x = 0;
+    while (x < y) { putc('*'); x = x + 1; }
+    putc(10); y = y + 1;
+  }
+  return 0;
+}

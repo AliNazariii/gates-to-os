@@ -1,0 +1,15 @@
+fn main() {
+  let a = 0;
+  let b = 1;
+  let i = 0;
+  while (i < 8) {
+    if (i > 0) { putc(' '); }
+    print(a);
+    let next = a + b;
+    a = b;
+    b = next;
+    i = i + 1;
+  }
+  putc(10);
+  return 0;
+}
