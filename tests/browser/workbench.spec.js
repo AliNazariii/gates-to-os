@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import { mkdir } from "node:fs/promises";
 const navigate = async (page, id) => page.locator(`[data-nav="${id}"]`).click();
 async function capture(page, file) {
-  if (process.env.CAPTURE) {
+  if (process.env.CAPTURE && test.info().project.name === "chromium") {
     await mkdir("docs/screenshots", { recursive: true });
     await page.screenshot({
       path: "docs/screenshots/" + file + ".png",

@@ -28,6 +28,7 @@ import {
   status,
   tracePage,
   idePage,
+  pipeline,
   computerPage,
   registers,
 } from "./workspace.js";
@@ -228,12 +229,43 @@ function partDialog() {
   };
   return `<div class="backdrop"><section class="dialog panel" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="panel-head"><h2 id="dialogTitle">${esc(names[part] ?? part)}</h2>${button("close", "بستن", "close")}</div><div class="pad"><p>${esc(details[part])}</p>${part === "Registers" ? registers(s) : ""}${part === "ALU" && ar ? button("inspectLogic", "باز کردن مدار " + circuitFor(ar.op, ar.a, ar.b).name, "circuit", "primary") : ""}${part === "ALU" && ar ? button("wholeALU", "دیدن مدار کامل و پرچم‌ها", "layers") : ""}${part === "Memory" ? button("openMemory", "دیدن حافظه", "memory") : ""}</div></section></div>`;
 }
+// A redraw must leave the active textarea attached. Recreating it discards
+// the browser's undo stack, bidi selection and any in-progress composition.
+function paint(markup, editor) {
+  if (!editor || !["assembly", "compiler"].includes(view)) {
+    app.innerHTML = markup;
+    return;
+  }
+  const template = document.createElement("template");
+  template.innerHTML = markup;
+  let next = template.content.querySelector("#editor");
+  if (
+    editor.dataset.document !== next.dataset.document ||
+    editor.value !== s.draft
+  ) {
+    app.replaceChildren(template.content);
+    return;
+  }
+  // The IDE shell is stable along this branch. Refresh its siblings, from
+  // the syntax highlight out through the panels, navigation and dialogs.
+  let kept = editor;
+  while (kept !== app) {
+    const siblings = [...next.parentNode.childNodes];
+    const index = siblings.indexOf(next);
+    while (kept.previousSibling) kept.previousSibling.remove();
+    while (kept.nextSibling) kept.nextSibling.remove();
+    kept.before(...siblings.slice(0, index));
+    kept.after(...siblings.slice(index + 1));
+    kept = kept.parentNode;
+    next = next.parentNode;
+  }
+}
 function render() {
   const focus = document.activeElement,
     fid = focus?.id,
     sel =
       typeof focus?.selectionStart === "number"
-        ? [focus.selectionStart, focus.selectionEnd]
+        ? [focus.selectionStart, focus.selectionEnd, focus.selectionDirection]
         : null;
   const retained = focus?.matches(
     "#programInput,#shellInput,#watch,#memAddr,#memFind",
@@ -253,10 +285,13 @@ function render() {
           : ["assembly", "compiler"].includes(view)
             ? idePage(s)
             : tracePage(s, view === "cpu");
-  app.innerHTML = `<div class="layout"><aside class="sidebar ${navOpen ? "open" : ""}"><div class="brand"><img src="./mark.svg" alt=""><div><b>از گیت تا سیستم‌عامل</b><span>میز کار رایانه</span></div></div><nav aria-label="ناوبری میز کار"><h2>سخت‌افزار</h2>${["trace", "circuit", "cpu"].map(navLink).join("")}<h2>نرم‌افزار</h2>${["assembly", "compiler", "computer"].map(navLink).join("")}<h2>آموزش</h2>${navLink("learn")}</nav><div class="machine-id">${icon("cpu", 25)}<div><b>رله‌ـ۱۶</b><small>رایانهٔ آموزشی ۱۶ بیتی</small></div></div></aside><div class="workspace"><header class="topbar"><div>${button("menu", "فهرست", "menu", "mobile-menu")}<span>میز کار</span>${icon("arrow", 13)}<b>${views[view][0]}</b></div><a href="${repo}" target="_blank" rel="noopener">${icon("git", 16)} کد منبع</a></header><main id="main"><div class="page-title"><div><h1>${views[view][0]}</h1><p>${views[view][2]}</p></div>${["trace", "cpu", "assembly", "compiler"].includes(view) ? `<div class="status ${s.running ? "running" : ""}"><i></i>${status(s)}</div>` : ""}</div>${notice || s?.cpu.fault ? `<div class="notice" role="status">${esc(notice || diagnosticFa(s.cpu.fault))}</div>` : ""}${screen}</main></div></div>${partDialog()}`;
+  paint(
+    `<div class="layout"><aside class="sidebar ${navOpen ? "open" : ""}"><div class="brand"><img src="./mark.svg" alt=""><div><b>از گیت تا سیستم‌عامل</b><span>میز کار رایانه</span></div></div><nav aria-label="ناوبری میز کار"><h2>سخت‌افزار</h2>${["trace", "circuit", "cpu"].map(navLink).join("")}<h2>نرم‌افزار</h2>${["assembly", "compiler", "computer"].map(navLink).join("")}<h2>آموزش</h2>${navLink("learn")}</nav><div class="machine-id">${icon("cpu", 25)}<div><b>رله‌ـ۱۶</b><small>رایانهٔ آموزشی ۱۶ بیتی</small></div></div></aside><div class="workspace"><header class="topbar"><div>${button("menu", "فهرست", "menu", "mobile-menu")}<span>میز کار</span>${icon("arrow", 13)}<b>${views[view][0]}</b></div><a href="${repo}" target="_blank" rel="noopener">${icon("git", 16)} کد منبع</a></header><main id="main"><div class="page-title"><div><h1>${views[view][0]}</h1><p>${views[view][2]}</p></div>${["trace", "cpu", "assembly", "compiler"].includes(view) ? `<div class="status ${s.running ? "running" : ""}"><i></i>${status(s)}</div>` : ""}</div>${notice || s?.cpu.fault ? `<div class="notice" role="status">${esc(notice || diagnosticFa(s.cpu.fault))}</div>` : ""}${screen}</main></div></div>${partDialog()}`,
+    edit,
+  );
   if (fid) {
     const el = document.getElementById(fid);
-    if (el) {
+    if (el && el !== focus) {
       if (retained !== null) el.value = retained;
       el.focus({ preventScroll: true });
       if (sel && typeof el.setSelectionRange === "function")
@@ -535,7 +570,13 @@ async function action(key) {
   }
   if (key === "prevList" || key === "nextList")
     s.listPage = Math.max(0, s.visibleListPage + (key === "nextList" ? 1 : -1));
-  if (key === "parent") parentCircuit();
+  if (key === "parent") {
+    const child = parentCircuit();
+    render();
+    if (child)
+      app.querySelector(`svg g[data-child="${CSS.escape(child)}"]`)?.focus();
+    return;
+  }
   if (key === "clock") clock();
   if (key === "checkPatch") checkPatch();
   if (key === "boot" || key === "debugBoot") {
@@ -663,8 +704,7 @@ app.addEventListener("click", async (e) => {
       lab.inputs[el.dataset.pin] ^= 1;
       render();
     } else if (el.dataset.child) {
-      drill(el.dataset.child);
-      render();
+      openGate(el.dataset.child);
     } else if (el.dataset.chapter !== undefined) {
       setChapter(Number(el.dataset.chapter));
       render();
@@ -711,7 +751,7 @@ app.addEventListener("mouseup", (e) => {
     s.listPage = null;
     if (s.draft === s.source) {
       s.onlySelected = true;
-      render();
+      app.querySelector(".pipeline-panel").outerHTML = pipeline(s);
     }
   }
 });
@@ -784,6 +824,11 @@ app.addEventListener("submit", (e) => {
     if (!s.running && !s.cpu.halted) run();
   }
 });
+function openGate(id) {
+  drill(id);
+  render();
+  app.querySelector('[data-act="parent"]')?.focus();
+}
 document.addEventListener("keydown", (e) => {
   if (part && e.key === "Escape") action("close");
   else if (part && e.key === "Tab") {
@@ -798,8 +843,7 @@ document.addEventListener("keydown", (e) => {
     ["Enter", " "].includes(e.key)
   ) {
     e.preventDefault();
-    drill(e.target.dataset.child);
-    render();
+    openGate(e.target.dataset.child);
   }
 });
 window.addEventListener("popstate", () =>

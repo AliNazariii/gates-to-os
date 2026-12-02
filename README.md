@@ -1,85 +1,77 @@
-# از گیت تا سیستم‌عامل
+# Gates to OS
 
-[ورود به میز کار فارسی](https://alinazariii.github.io/gates-to-os/) · [راهنمای انگلیسی](README.en.md)
+[Open the Persian workbench](https://alinazariii.github.io/gates-to-os/) · [Persian guide](README.fa.md)
 
-در صفحهٔ اول، پردازنده وسط جمعِ ۵ و ۸ مکث کرده است. روی «واحد حساب و منطق» بزنید تا ورودی‌های همین دستور را ببینید. مدار `ADD16` را باز کنید، یکی از جایگاه‌های بیتی را انتخاب کنید و از جمع‌کنندهٔ کامل تا گیت NAND پیش بروید. اگر «یک لبه» را بزنید، می‌بینید نتیجه چه زمانی در ثبات ثبت می‌شود.
+Relay-16 is an educational computer that runs in the browser. The opening trace is paused on a real addition from a compiled Seed program. Select the ALU, open ADD16, choose a carry lane and follow a full adder through its half adders to NAND. Clocking the CPU shows when the combinational result reaches a register.
 
-![ردیابی اجرای یک جمع روی پردازندهٔ رله‌ـ۱۶](docs/screenshots/trace.png)
+![The Persian workbench, paused on an addition](docs/screenshots/trace.png)
 
-## یک برنامه بنویسید
+## Start locally
 
-در «کارگاه کامپایلر» کد زیر را جایگزین کنید. «کامپایل و بارگذاری» و سپس «اجرا» را بزنید. زبانهٔ «پایانه» باید `پاسخ: ۴۲` را نشان دهد. با انتخاب خط ضرب در ویرایشگر، دستورهایی که برای آن تولید شده‌اند جدا می‌شوند.
-
-```text
-تابع اصلی() {
-  بگذار پاسخ = ۶ * ۷;
-  بنویس("پاسخ: ");
-  چاپ(پاسخ);
-  نویسه(۱۰);
-  برگردان پاسخ;
-}
-```
-
-سید از متغیر محلی، دامنهٔ بلوکی، آرایه، شرط، حلقه، تابع، پارامتر، بازگشت بازگشتی و عبارت‌های حسابی و منطقی پشتیبانی می‌کند. کامپایلر ابتدا توکن و درخت نحو می‌سازد، نام‌ها را بررسی می‌کند و فضای قاب پشته را تعیین می‌کند. سپس اسمبلی تولید می‌کند. همان اسمبلری که در میز کار اسمبلی می‌بینید، این کد را به تصویر حافظه تبدیل می‌کند. [دستور زبان، معنا و توابع داخلی](docs/LANGUAGE.md)
-
-## داخل میز کار
-
-| بخش | کاری که می‌توانید انجام دهید |
-| --- | --- |
-| ردیاب اجرا | دیدن خط منبع، دستور، کلمهٔ ماشین، ثبات‌ها، سیگنال‌های فعال و مدار ALU برای یک محاسبه |
-| آزمایشگاه مدار | تغییر ورودی، دیدن جدول درستی، بررسی سیم و پایهٔ زیرقطعه، ساخت مدار شرطی با دو NAND و اعمال کلاک به حافظه |
-| معماری رایانه | دیدن کار انجام‌شده در هر یک از پنج لبهٔ دستور، عملوندها، تراکنش حافظه، تصمیم پرش و ثبت نتیجه |
-| ویرایشگر اسمبلی | اسمبل و دی‌اسمبل، برچسب و داده، نقطهٔ توقف، توقف هنگام دسترسی به نشانی، جست‌وجو در حافظه و دریافت فهرست کد |
-| کارگاه کامپایلر | ویرایش سید، بررسی توکن‌ها، درخت نحو و نمادها، باز کردن اسمبلی تولیدشده در ویرایشگر و دریافت کد ماشین |
-| رایانهٔ مجازی | اجرای شِل، ارسال ورودی فارسی، دیدن نمایشگر پیکسلی و ردیابی خودِ کد راه‌اندازی |
-| مسیر یادگیری | ۱۶ فصل دارای نمونهٔ قابل تغییر، آزمایش، چالش و سنجش رفتار واقعی. پیشرفت در همین مرورگر ذخیره می‌شود. |
-
-## شِل چه اجرا می‌کند؟
-
-«رایانهٔ مجازی» را باز کنید و «راه‌اندازی رایانه» را بزنید. برای دیدن اولین واکشی دستور، «ردیابی از نخستین دستور» را انتخاب کنید.
-
-| فرمان | نتیجه |
-| --- | --- |
-| `راهنما`، `اطلاعات`، `فهرست` | نمایش فرمان‌ها، مشخصات رایانه و نام برنامه‌ها |
-| `پژواک سلام`، `پاک` | چاپ متن و پاک کردن پایانه |
-| `حافظه ۰` | خواندن کلمهٔ یک نشانی ده‌دهی و چاپ مقدار علامت‌دار آن |
-| `اجرا فیبوناچی` | چاپ «۰ ۱ ۱ ۲ ۳ ۵ ۸ ۱۳» |
-| `اجرا حساب` | دریافت عبارتی مثل `۷×۸` و چاپ «۵۶» |
-| `اجرا زندگی` | رسم الگوی اولیهٔ بازی زندگی کانوی. Enter یک نسل جلو می‌برد. با «خ» و Enter به شِل برگردید. |
-
-یازده برنامه با شِل پیوند می‌خورند: سلام، فیبوناچی، فاکتوریل، اعداد اول، ب‌م‌م، مرتب‌سازی حبابی، پلکان نویسه‌ای، رسم روی نمایشگر، ماشین‌حساب، حدس رقم و بازی زندگی. نمونهٔ جمع و یک برنامهٔ دست‌نویس اسمبلی هم در ویرایشگرها موجودند. خواندن فرمان، تشخیص برنامه و نوشتن خروجی همگی با دستورهای مهمان انجام می‌شوند. [کد شِل و برنامه‌ها](examples/)
-
-## ماشین و آزمون‌ها
-
-رله‌ـ۱۶ هشت ثبات، حافظهٔ کلمه‌ای با ۶۵٬۵۳۶ نشانی و ۲۷ دستور دارد. هر دستور در پنج لبه اجرا می‌شود. عملیات حسابی شامل جمع، تفریق، منطق بیتی، شیفت و مقایسه است. دستورهای دیگر داده را جابه‌جا می‌کنند، به حافظه دسترسی دارند، می‌پرند، پشته را تغییر می‌دهند یا تابع را فراخوانی می‌کنند. پرچم‌های صفر، منفی، نقلی و سرریز و همهٔ کدهای دودویی در مشخصات آمده‌اند. [معماری](docs/ARCHITECTURE.md) · [فهرست ۲۷ دستور](docs/ISA.md)
-
-ALU مرجع از ۱٬۶۷۹ نمونهٔ NAND ساخته شده است. آزمایشگاه ساختار سلسله‌مراتبی آن را نشان می‌دهد. پردازنده برای اجرای سریع‌تر، همان اتصال‌ها را یک بار به فهرستی مرتب از گیت‌ها تبدیل می‌کند. حالت «سریع» نتیجه و پرچم‌ها را با عملگرهای عددی به دست می‌آورد. آزمون‌های تفاضلی، دو پیاده‌سازی را مقایسه می‌کنند. [ماتریس پوشش](docs/COVERAGE.md)
-
-در بررسی انتشار، **۹۶ آزمون منطق، معماری و نرم‌افزار** و **۱۱ آزمون سرتاسری Chromium** گذشتند. در معیار محلی روی Apple M4 Pro، میانهٔ پنج اجرا برای حلقهٔ حسابی حدود **۲٫۹۳ میلیون دستور بر ثانیه** در حالت سریع و **۵۹۴ هزار** در حالت گیتی بود. این اندازه‌گیری موتور را مستقل از رسم رابط می‌سنجد. [روش و اعداد کامل](docs/PERFORMANCE.md)
-
-## اجرای محلی
-
-به Node.js نسخهٔ ۲۲ یا جدیدتر نیاز دارید. در پوشهٔ مخزن اجرا کنید:
+Use Node.js 22 or newer.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-میز کار در [نشانی محلی](http://127.0.0.1:4173/) باز می‌شود. برای انتخاب درگاه دیگر، مثلاً `PORT=4289 npm run dev` را اجرا کنید. پس از دریافت مخزن، اجرای خود میز کار به سرویس بیرونی، حساب کاربری یا کلید API نیاز ندارد.
+Open [the local server](http://127.0.0.1:4173/). Change the port with `PORT=4289 npm run dev`. The browser application and bundled font run locally without a backend, network API or account.
+
+## Try the compiler
+
+Open **کارگاه کامپایلر**, paste this program, select **کامپایل و بارگذاری**, then **اجرا**. Open **پایانه** to see `42`.
+
+```text
+fn main() {
+  let answer = 6 * 7;
+  print(answer);
+  return answer;
+}
+```
+
+Seed also accepts Persian keywords, identifiers and decimal digits. Its lexer, parser, scoped semantic analyzer and code generator compile word arithmetic, short-circuit conditions, loops, recursive functions and fixed-size local arrays. Code generation emits Relay-16 assembly with line mappings. Runtime multiplication, division, decimal formatting and string output execute as machine instructions. See the [language reference](docs/LANGUAGE.md).
+
+## Workspaces
+
+| Workspace | Activities |
+| --- | --- |
+| Trace | Follow source, assembly, encoded word, control signals and the structural ALU. |
+| Circuits | Inspect combinational components, wire two NAND gates, sweep inputs and clock small memory banks. |
+| Architecture | Step a clock or instruction. Inspect all transfers on the current instruction's edges, register writes, bus values, branch decisions and flags. |
+| Assembly | Assemble labels, immediates, indexed memory operands and data. Disassemble words, set breakpoints and watchpoints, search memory and export the listing. |
+| Compiler | Edit source, inspect tokens, AST and symbols, filter emitted instructions by source line, export word images or run generated assembly in the assembly IDE. |
+| Virtual computer | Debug from reset or boot a guest shell with a terminal, keyboard, instruction counter and 16×16 framebuffer. |
+| Curriculum | Solve 16 editable, validated experiments. The browser stores completed chapters locally. |
+
+## Guest shell and applications
+
+Boot **رایانهٔ مجازی**. Enter `راهنما` for help, `فهرست` for applications and `اجرا فیبوناچی` to print the first eight Fibonacci terms. `پژواک سلام` echoes Persian text. `حافظه ۰` reads memory at a decimal word address. English command aliases such as `help`, `run fib` and `echo hello` also work.
+
+The monitor is written in Seed and linked with eleven programs at boot: hello, Fibonacci, recursive factorial, primes, GCD, bubble sort, ASCII stairs, framebuffer drawing, calculator, number guessing and Conway’s Game of Life. In Life, Enter advances a generation and `q` or `خ` followed by Enter returns to the shell. The browser supplies device hardware and scheduling. The guest reads and dispatches every command. There is also a handwritten assembly example. [Guest sources](examples/)
+
+## Architecture and verification
+
+Eight registers, 65,536 word addresses, four status flags and 27 opcodes fit the five-edge controller. Fetch, decode, execute, memory and write-back are sequential. The structural ALU evaluates a network of 1,679 NAND instances, including result selection and flags. Fast arithmetic shares the controller and devices. General-purpose RAM, register latches and PC state use behavioral storage. The monitor provides linked application execution in one shared address space. [Architecture](docs/ARCHITECTURE.md) · [Instruction set](docs/ISA.md) · [Scope](KNOWN_LIMITATIONS.md)
 
 ```sh
 npm test
-npx playwright install chromium
+npx playwright install chromium firefox webkit
 npm run test:e2e
 npm run bench
 npm run build
 ```
 
-خروجی انتشار در `dist/` است. برای دیدن نسخهٔ ساخته‌شده، `SERVE_DIST=1 npm run dev` را اجرا کنید. گردش‌کار GitHub Actions روی شاخهٔ `main` آزمون‌ها را اجرا می‌کند و خروجی موفق را به GitHub Pages می‌فرستد. آزمون مرورگر همان مسیر فرعی سایت را هنگام اجرای محلی هم استفاده می‌کند. [گردش‌کار انتشار](.github/workflows/pages.yml)
+The test suite includes 96 engine and software tests and 14 browser workflows each for Chromium, Firefox and WebKit. The suite exercises every opcode, gate/netlist equivalence, source-to-output behavior, Unicode I/O and all 256 display cells. Browser tests include tracing a guest from reset, stopping on a store and exporting assembly. A five-sample Node benchmark on an Apple M4 Pro measured 2.93 million retired instructions/s in native mode and 594 thousand in NAND mode on the same instruction stream. [Coverage matrix](docs/COVERAGE.md) · [Benchmark methodology](docs/PERFORMANCE.md)
 
-## منابع و دامنه
+To check an installed desktop browser, start the local server with `npm run dev` and run one of these commands in another terminal. Safari on macOS requires **Allow Remote Automation** in its developer settings. Firefox uses geckodriver. Set `WEBDRIVER_URL` to connect to a running driver, or `LIVE_URL` to check a deployed build.
 
-[دورهٔ آموزشی](docs/COURSE.md) · [پژوهش و مقایسهٔ معماری‌ها](docs/RESEARCH.md) · [تصمیم‌های طراحی](ARCHITECTURE_DECISIONS.md) · [محدودیت‌ها](KNOWN_LIMITATIONS.md) · [پیشرفت و کارهای بعدی](PROGRESS.md)
+```sh
+BROWSER=safari npm run test:native
+BROWSER=firefox npm run test:native
+```
 
-قلم وزیرمتن همراه سایت بارگذاری می‌شود. نسخهٔ استفاده‌شده `v33.003` از پروژهٔ وزیرمتن است. [منبع فونت](https://github.com/rastikerdar/vazirmatn/tree/v33.003) · [مجوز SIL OFL](assets/OFL.txt)
+The native checks enter mixed Persian and Latin text, replace a selection containing Persian letters, compile and run the edited program, and verify the terminal output and saved draft. They also follow the live ALU into its circuit, check wire values and operate individual gates by pointer and keyboard.
+
+The build produces a self-contained static site in `dist/`. Pushes to `main` run tests and upload the verified artifact for GitHub Pages. [Deployment workflow](.github/workflows/pages.yml) · [Research](docs/RESEARCH.md) · [Design decisions](ARCHITECTURE_DECISIONS.md) · [Progress](PROGRESS.md)
+
+The bundled Vazirmatn font is distributed under the [SIL Open Font License](assets/OFL.txt).

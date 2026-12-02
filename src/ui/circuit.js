@@ -105,8 +105,9 @@ export const lab = {
   patchAnswer: "",
 };
 
-export function selectCircuit(name, inputs, nested = false) {
-  if (nested) lab.stack.push({ name: lab.name, inputs: { ...lab.inputs } });
+export function selectCircuit(name, inputs, child = null) {
+  if (child)
+    lab.stack.push({ name: lab.name, inputs: { ...lab.inputs }, child });
   else lab.stack = [];
   Object.assign(lab, {
     name,
@@ -130,6 +131,7 @@ export function parentCircuit() {
   const stack = lab.stack;
   selectCircuit(previous.name, previous.inputs);
   lab.stack = stack;
+  return previous.child;
 }
 export function patchWire(pin, value) {
   lab.patchAnswer = "";
@@ -336,7 +338,7 @@ function graph(c, result) {
 
 export function drill(id) {
   const n = evaluate(lab.name, lab.inputs, true).nodes.find((n) => n.id === id);
-  if (n) selectCircuit(n.type, n.values, true);
+  if (n) selectCircuit(n.type, n.values, id);
 }
 
 function seqDiagram(bank, rom, autoCount) {
@@ -479,7 +481,9 @@ export function labPanel() {
         '<label class="pin">' +
         esc(pinName(pin)) +
         (width === 1
-          ? '<button data-pin="' +
+          ? '<button id="pin-' +
+            pin +
+            '" data-pin="' +
             pin +
             '" aria-label="تغییر ' +
             esc(pinName(pin)) +
@@ -490,7 +494,9 @@ export function labPanel() {
             '">' +
             lab.inputs[pin] +
             "</button>"
-          : '<input data-bus="' +
+          : '<input id="pin-' +
+            pin +
+            '" data-bus="' +
             pin +
             '" type="number" min="0" max="' +
             (2 ** width - 1) +

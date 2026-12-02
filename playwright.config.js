@@ -9,10 +9,15 @@ export default defineConfig({
     baseURL: process.env.LIVE_URL ?? local,
     viewport: { width: 1440, height: 1000 },
     trace: "retain-on-failure",
-    ...(process.env.CHROME_CHANNEL
-      ? { channel: process.env.CHROME_CHANNEL }
-      : {}),
   },
+  projects: [
+    {
+      name: "chromium",
+      use: { browserName: "chromium", channel: process.env.CHROME_CHANNEL },
+    },
+    { name: "firefox", use: { browserName: "firefox" } },
+    { name: "webkit", use: { browserName: "webkit" } },
+  ],
   webServer: process.env.LIVE_URL
     ? undefined
     : {

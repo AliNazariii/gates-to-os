@@ -1045,6 +1045,10 @@ tr.mapped {
 g[data-child] {
   cursor: pointer;
 }
+g[data-child]:focus-visible rect {
+  stroke: var(--accent);
+  stroke-width: 3px;
+}
 .pinbar {
   padding: 15px 19px;
   border-top: 1px solid var(--line);

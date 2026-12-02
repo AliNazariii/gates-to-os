@@ -196,7 +196,7 @@ function editor(s) {
           )
           .join("\n")
       : syntax(s.draft)
-  }\n</pre><textarea id="editor" aria-label="ویرایشگر کد" spellcheck="false" autocapitalize="off" wrap="off">${esc(s.draft)}</textarea></div><div class="editor-tools">${button("build", s.kind === "assembly" ? "اسمبل و بارگذاری" : "کامپایل و بارگذاری", "layers", "primary")}<span class="subtle" id="draftState">${s.draft !== s.source ? "تغییرات هنوز ترجمه نشده‌اند" : line ? "در حال اجرای خط " + fa(line) : "برنامه بارگذاری شد"}</span></div><div class="exports"><label><input id="follow" type="checkbox" ${s.follow ? "checked" : ""}> دنبال کردن خط اجرا</label><label>دریافت فایل <select id="exportKind">${[
+  }\n</pre><textarea id="editor" data-document="${esc(s.kind + "/" + s.program)}" aria-label="ویرایشگر کد" spellcheck="false" autocapitalize="off" wrap="off">${esc(s.draft)}</textarea></div><div class="editor-tools">${button("build", s.kind === "assembly" ? "اسمبل و بارگذاری" : "کامپایل و بارگذاری", "layers", "primary")}<span class="subtle" id="draftState">${s.draft !== s.source ? "تغییرات هنوز ترجمه نشده‌اند" : line ? "در حال اجرای خط " + fa(line) : "برنامه بارگذاری شد"}</span></div><div class="exports"><label><input id="follow" type="checkbox" ${s.follow ? "checked" : ""}> دنبال کردن خط اجرا</label><label>دریافت فایل <select id="exportKind">${[
     ["source", "منبع"],
     ["assembly", "اسمبلی"],
     ["hex", "کلمه‌های شانزدهی"],
@@ -256,7 +256,7 @@ function pipeline(s) {
     content = `<pre class="code-object">${esc(JSON.stringify(vals, null, 2))}</pre>`;
   } else
     content = `<pre class="code-object">${esc(JSON.stringify(choice === "Tokens" ? s.compiled.tokens : s.compiled.ast, null, 2))}</pre>`;
-  return `<section class="panel">${panelHead(s.kind === "assembly" ? "دستورهای اسمبل‌شده" : "خروجی کامپایلر", "layers")}<div class="tabs">${choices.map((k) => `<button data-pipeline="${k}" aria-pressed="${choice === k}">${names[k] ?? k}</button>`).join("")}</div>${content}</section>`;
+  return `<section class="panel pipeline-panel">${panelHead(s.kind === "assembly" ? "دستورهای اسمبل‌شده" : "خروجی کامپایلر", "layers")}<div class="tabs">${choices.map((k) => `<button data-pipeline="${k}" aria-pressed="${choice === k}">${names[k] ?? k}</button>`).join("")}</div>${content}</section>`;
 }
 function idePage(s) {
   return (
@@ -280,6 +280,7 @@ export {
   controls,
   tracePage,
   idePage,
+  pipeline,
   computerPage,
   registers,
   phaseRail,
